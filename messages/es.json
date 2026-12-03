@@ -51,7 +51,8 @@
       "bienvenidaPrincipal": "Bienvenidos",
       "banner": {
         "bienvenidos": "Bienvenidos",
-        "btnVerMas": "Ver mas"
+        "btnVerMas": "Ver mas",
+        "enVivo": "Transmisión en vivo"
       },
       "descripcion": {
         "titulo": "Bienvenidos a Iglesia Canaán",
@@ -486,6 +487,106 @@
         "horario": "Domingos · Horario del Culto General",
         "btnUbicacion": "Cómo llegar",
         "btnWhatsapp": "WhatsApp"
+      }
+    },
+    "media": {
+      "metadata": {
+        "title": "Media | ICAD",
+        "description": "Transmisiones en vivo, archivo de cultos y proyectos del ministerio de Media de la Iglesia Canaán El Refugio."
+      },
+      "hero": {
+        "kicker": "Ministerio de Media",
+        "subtitulo": "Llevando el evangelio más allá de las paredes del templo.",
+        "btnVer": "Ver transmisión",
+        "btnEquipo": "Conocer al equipo",
+        "enVivo": "Transmisión en vivo ahora"
+      },
+      "live": {
+        "kicker": "Transmisión",
+        "titulo": "Acompáñanos",
+        "tituloResaltado": "en vivo",
+        "parrafo": "Sigue nuestros cultos desde donde estés. Cuando comience una transmisión, aparecerá aquí automáticamente.",
+        "youtube": "YouTube",
+        "facebook": "Facebook",
+        "estadoEnVivo": "En vivo",
+        "estadoFuera": "Sin transmisión",
+        "tituloPorDefecto": "Transmisión en vivo",
+        "sinTransmisionTitulo": "No hay transmisión en este momento",
+        "sinTransmisionTexto": "Cuando comience el próximo culto, la transmisión aparecerá aquí.",
+        "ultimaTransmision": "Última transmisión",
+        "proximoCulto": "Próximo culto",
+        "dias": "días",
+        "horas": "horas",
+        "min": "min",
+        "seg": "seg",
+        "verEnPlataforma": "Esta transmisión se ve directamente en la plataforma.",
+        "abrir": "Abrir transmisión",
+        "canalYoutube": "Canal de YouTube",
+        "paginaFacebook": "Página de Facebook"
+      },
+      "archive": {
+        "kicker": "Archivo",
+        "titulo": "Transmisiones",
+        "tituloResaltado": "anteriores",
+        "parrafo": "Revive los cultos y eventos que hemos transmitido.",
+        "todas": "Todas",
+        "categorias": {
+          "culto": "Cultos",
+          "vigilia": "Vigilias",
+          "congreso": "Congresos",
+          "especial": "Especiales",
+          "otro": "Otros"
+        },
+        "plataformas": {
+          "youtube": "YouTube",
+          "facebook": "Facebook"
+        },
+        "verMas": "Ver más",
+        "vacio": "Aún no hay transmisiones publicadas.",
+        "sinResultados": "No hay transmisiones con esos filtros.",
+        "cerrar": "Cerrar",
+        "abrirOriginal": "Abrir en la plataforma"
+      },
+      "about": {
+        "kicker": "Quiénes somos",
+        "titulo": "Qué es",
+        "tituloResaltado": "Multimedia",
+        "parrafo1": "Multimedia es el ministerio que pone la tecnología al servicio del evangelio. Reúne audio, video, imagen, proyección y plataformas digitales para que el mensaje de Cristo se escuche, se vea y se entienda con claridad, dentro y fuera del templo.",
+        "parrafo2": "Gracias a la transmisión en vivo y a las redes, la iglesia llega a quienes no pueden asistir, mantiene unida a su comunidad y guarda cada culto, testimonio y actividad para que siga edificando vidas.",
+        "parrafo3": "Quienes sirven aquí no son simples operadores de equipos: forman parte del equipo de adoración. Su meta es que nada distraiga del mensaje, sino que todo ayude a que las personas encuentren a Dios.",
+        "versiculo": "Y les dijo: Id por todo el mundo y predicad el evangelio a toda criatura.",
+        "versiculoRef": "Marcos 16:15",
+        "fotoAlt": "Equipo del ministerio de Media de ICAD",
+        "fotoCaption": "Equipo de Media, sirviendo en cada evento"
+      },
+      "projects": {
+        "kicker": "Nuestro trabajo",
+        "titulo": "Proyectos de",
+        "tituloResaltado": "Media",
+        "parrafo": "Una mirada a lo que el ministerio ha realizado para fortalecer la obra.",
+        "vacio": "Pronto compartiremos los proyectos del ministerio."
+      },
+      "gallery": {
+        "kicker": "Galería",
+        "titulo": "Media en",
+        "tituloResaltado": "acción",
+        "parrafo": "Momentos del equipo sirviendo en los eventos de la iglesia.",
+        "fotoAlt": "Foto del ministerio de Media",
+        "cerrar": "Cerrar",
+        "anterior": "Foto anterior",
+        "siguiente": "Foto siguiente"
+      },
+      "join": {
+        "titulo": "Únete a",
+        "tituloResaltado": "Media",
+        "parrafo": "Si te apasiona la tecnología, el audio, la fotografía o el diseño, hay un lugar para ti en este equipo. Escríbenos y sé parte.",
+        "btnWhatsapp": "Escríbenos por WhatsApp",
+        "btnCanal": "Ver nuestros canales"
+      },
+      "marquee": {
+        "a": "Servimos con excelencia",
+        "b": "Llevamos el evangelio más lejos",
+        "c": "Transmitimos cada culto"
       }
     }
   }

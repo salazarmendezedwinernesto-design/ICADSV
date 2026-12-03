@@ -37,7 +37,7 @@ export function Banner() {
           width={800}
           height={800}
           sizes="(max-width: 640px) 10rem, (max-width: 768px) 13rem, (max-width: 1024px) 18rem, 20rem"
-          className="w-32 sm:w-40 md:w-56 lg:w-72 xl:w-80 h-auto"
+          className="w-32 sm:w-40 md:w-56 h-auto"
         />
 
         {/* Botón estilo Ultimex */}

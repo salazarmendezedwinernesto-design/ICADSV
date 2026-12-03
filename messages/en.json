@@ -51,7 +51,8 @@
       "bienvenidaPrincipal": "Welcome",
       "banner": {
         "bienvenidos": "Welcome",
-        "btnVerMas": "See more"
+        "btnVerMas": "See more",
+        "enVivo": "Live stream"
       },
       "descripcion": {
         "titulo": "Welcome to Canaan Church",
@@ -486,6 +487,106 @@
         "horario": "Sundays · General Service schedule",
         "btnUbicacion": "Get directions",
         "btnWhatsapp": "WhatsApp"
+      }
+    },
+    "media": {
+      "metadata": {
+        "title": "Media | ICAD",
+        "description": "Live streams, service archive and projects from the Media ministry of Iglesia Canaán El Refugio."
+      },
+      "hero": {
+        "kicker": "Media Ministry",
+        "subtitulo": "Taking the gospel beyond the walls of the church.",
+        "btnVer": "Watch stream",
+        "btnEquipo": "Meet the team",
+        "enVivo": "Live stream on now"
+      },
+      "live": {
+        "kicker": "Broadcast",
+        "titulo": "Join us",
+        "tituloResaltado": "live",
+        "parrafo": "Follow our services from wherever you are. When a stream begins, it will appear here automatically.",
+        "youtube": "YouTube",
+        "facebook": "Facebook",
+        "estadoEnVivo": "Live",
+        "estadoFuera": "Offline",
+        "tituloPorDefecto": "Live stream",
+        "sinTransmisionTitulo": "No stream at the moment",
+        "sinTransmisionTexto": "When the next service begins, the stream will appear here.",
+        "ultimaTransmision": "Latest stream",
+        "proximoCulto": "Next service",
+        "dias": "days",
+        "horas": "hours",
+        "min": "min",
+        "seg": "sec",
+        "verEnPlataforma": "This stream is watched directly on the platform.",
+        "abrir": "Open stream",
+        "canalYoutube": "YouTube channel",
+        "paginaFacebook": "Facebook page"
+      },
+      "archive": {
+        "kicker": "Archive",
+        "titulo": "Past",
+        "tituloResaltado": "streams",
+        "parrafo": "Relive the services and events we have broadcast.",
+        "todas": "All",
+        "categorias": {
+          "culto": "Services",
+          "vigilia": "Vigils",
+          "congreso": "Conferences",
+          "especial": "Special",
+          "otro": "Other"
+        },
+        "plataformas": {
+          "youtube": "YouTube",
+          "facebook": "Facebook"
+        },
+        "verMas": "Show more",
+        "vacio": "No streams have been published yet.",
+        "sinResultados": "No streams match those filters.",
+        "cerrar": "Close",
+        "abrirOriginal": "Open on platform"
+      },
+      "about": {
+        "kicker": "Who we are",
+        "titulo": "What is",
+        "tituloResaltado": "Multimedia",
+        "parrafo1": "Multimedia is the ministry that puts technology at the service of the gospel. It brings together audio, video, imagery, projection and digital platforms so that the message of Christ can be heard, seen and clearly understood, inside and outside the church.",
+        "parrafo2": "Through live streaming and social media, the church reaches those who cannot attend, keeps its community united, and preserves every service, testimony and activity so it keeps building lives.",
+        "parrafo3": "Those who serve here are not just equipment operators: they are part of the worship team. Their goal is that nothing distracts from the message, but that everything helps people encounter God.",
+        "versiculo": "And he said unto them, Go ye into all the world, and preach the gospel to every creature.",
+        "versiculoRef": "Mark 16:15",
+        "fotoAlt": "ICAD Media ministry team",
+        "fotoCaption": "The Media team, serving at every event"
+      },
+      "projects": {
+        "kicker": "Our work",
+        "titulo": "Media",
+        "tituloResaltado": "projects",
+        "parrafo": "A look at what the ministry has accomplished to strengthen the work.",
+        "vacio": "We will soon share the ministry's projects."
+      },
+      "gallery": {
+        "kicker": "Gallery",
+        "titulo": "Media in",
+        "tituloResaltado": "action",
+        "parrafo": "Moments of the team serving at the church's events.",
+        "fotoAlt": "Media ministry photo",
+        "cerrar": "Close",
+        "anterior": "Previous photo",
+        "siguiente": "Next photo"
+      },
+      "join": {
+        "titulo": "Join",
+        "tituloResaltado": "Media",
+        "parrafo": "If you are passionate about technology, audio, photography or design, there is a place for you on this team. Write to us and be part of it.",
+        "btnWhatsapp": "Message us on WhatsApp",
+        "btnCanal": "See our channels"
+      },
+      "marquee": {
+        "a": "We serve with excellence",
+        "b": "Taking the gospel further",
+        "c": "Streaming every service"
       }
     }
   }

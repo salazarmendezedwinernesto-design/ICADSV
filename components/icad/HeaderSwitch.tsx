@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { Header } from "@/components/icad/header";
 import { HeaderExplo } from "@/components/exploradores/headerExplo";
 import { HeaderEdc } from "@/components/edc/headerEdc";
+import { HeaderMedia } from "@/components/media/HeaderMedia";
 import { HeaderEscuelaBiblica } from "@/components/escuela-biblica/headerEscuelaBiblica";
 
 // Muestra el header normal en todo el sitio, el header de
@@ -22,6 +23,7 @@ export function HeaderSwitch() {
       !isEdc &&
       !isEscuelaBiblica);
 
+  if (pathname?.startsWith("/media")) return <HeaderMedia />;
   if (isEdc) return <HeaderEdc />;
   if (isEscuelaBiblica) return <HeaderEscuelaBiblica />;
   return isExplo ? <HeaderExplo /> : <Header />;

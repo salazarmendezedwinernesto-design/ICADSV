@@ -11,6 +11,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Image from "next/image";
 import { ClockIcon } from "lucide-react";
+import { LiveServiceButton } from "@/components/icad/liveServiceButton";
 
 interface Services {
   id: number;
@@ -324,6 +325,7 @@ export default function Services() {
                   </CardHeader>
                   <CardContent className={`text-center text-sm ${style}`}>
                     {message}
+                    <LiveServiceButton dayOfWeek={service.dayOfWeek} />
                   </CardContent>
                 </Card>
               </TabsContent>

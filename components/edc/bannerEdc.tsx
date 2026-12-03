@@ -37,7 +37,7 @@ export function BannerEdc() {
           height={600}
           sizes="(max-width: 600px) 8rem, (max-width: 768px) 12rem, (max-width: 1024px) 14rem, 16rem"
           preload
-          className="w-32 sm:w-40 md:w-44 lg:w-52 xl:w-60 h-auto"
+          className="w-32 sm:w-40 md:w-44 h-auto"
         />
 
         {/* Botón estilo Ultimex */}

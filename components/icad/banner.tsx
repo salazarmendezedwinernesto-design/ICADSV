@@ -53,6 +53,7 @@ export function Banner() {
 
           <span className="relative z-10">{t("btnVerMas")}</span>
         </a>
+
       </div>
     </section>
   );

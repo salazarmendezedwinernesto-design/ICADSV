@@ -1,7 +1,8 @@
 import { getRequestConfig } from "next-intl/server";
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const locale = (await requestLocale) || "es";
+// Sitio estático (Firebase Hosting): solo español, sin detección por request.
+export default getRequestConfig(async () => {
+  const locale = "es";
 
   return {
     locale,

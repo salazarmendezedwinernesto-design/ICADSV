@@ -1,13 +1,36 @@
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import { HeaderSwitch } from "@/components/icad/HeaderSwitch";
+import { Footer } from "@/components/icad/footer";
 import "./globals.css";
 
-export default function RootLayout({
+export async function generateMetadata() {
+  const t = await getTranslations({ locale: "es", namespace: "app.metadata" });
+
+  return {
+    title: t("title"),
+    description: t("description"),
+  };
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const messages = await getMessages({ locale: "es" });
+
   return (
-    <html>
-      <body suppressHydrationWarning>{children}</body>
+    <html lang="es">
+      <body suppressHydrationWarning>
+        <NextIntlClientProvider messages={messages} locale="es">
+          <div className="relative min-h-full flex flex-col">
+            <HeaderSwitch />
+            <main>{children}</main>
+            <Footer />
+          </div>
+        </NextIntlClientProvider>
+      </body>
     </html>
   );
 }
