@@ -7,7 +7,7 @@ import type { LiveConfig, Platform } from "@/lib/media/types";
 import { saveLive } from "@/lib/media/admin-api";
 import { useMedia } from "@/components/media/MediaDataProvider";
 import { isFacebookVideoUrl, normalizeHttpUrl, parseYouTubeId } from "@/lib/media/video";
-import { Button, Card, Field, Segmented, TextInput } from "./ui";
+import { Button, Card, Field, Segmented, Switch, TextInput } from "./ui";
 import { useSave } from "./useSave";
 
 export default function LiveTab() {
@@ -41,6 +41,16 @@ export default function LiveTab() {
     await run(
       () => saveLive(next, remote),
       next.isLive ? "Transmisión en vivo activada" : "Transmisión finalizada",
+    );
+  }
+
+  // Se guarda al instante para que el cambio se note aunque ya estes transmitiendo.
+  async function toggleSchedule(value: boolean) {
+    const next = { ...form, showInSchedule: value };
+    setForm(next);
+    await run(
+      () => saveLive(next, remote),
+      value ? "Se mostrará en los horarios de la semana" : "No se mostrará en los horarios de la semana",
     );
   }
 
@@ -183,6 +193,22 @@ export default function LiveTab() {
 
         <div className="space-y-6">
           <Card
+            title="Horarios de la semana"
+            description="Inicio → Servicios. Elige si esta transmisión se muestra junto al servicio del día."
+          >
+            <Switch
+              checked={form.showInSchedule}
+              onChange={toggleSchedule}
+              label="Mostrar en los horarios de la semana"
+              description={
+                form.showInSchedule
+                  ? "Activado: el botón “Ver transmisión en vivo” aparece en el servicio de hoy y se ocultan los mensajes “Culto finalizado” y “Faltan…”."
+                  : "Apagado: úsalo cuando el culto es fuera de horario. No aparece en los servicios de la semana, que siguen mostrando su horario normal. La transmisión sigue visible en la página de Media."
+              }
+            />
+          </Card>
+
+          <Card
             title="Cómo funciona"
             description="Los cambios se publican al instante, sin volver a subir la página."
           >
@@ -196,14 +222,14 @@ export default function LiveTab() {
           <Card title="Accesos rápidos">
             <div className="flex flex-col gap-3">
               <a
-                href="/es/media/"
+                href="/media/"
                 target="_blank"
                 className="inline-flex items-center justify-between rounded-lg border border-white/10 px-4 py-3 text-sm text-white transition-colors hover:border-[#E11D2E] hover:bg-[#E11D2E]/10"
               >
                 Ver página de Media <ExternalLink className="h-4 w-4" />
               </a>
               <a
-                href="/es/"
+                href="/"
                 target="_blank"
                 className="inline-flex items-center justify-between rounded-lg border border-white/10 px-4 py-3 text-sm text-white transition-colors hover:border-[#E11D2E] hover:bg-[#E11D2E]/10"
               >

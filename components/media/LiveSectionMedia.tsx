@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "./SectionTitle";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 import { ExternalLink, Radio } from "lucide-react";
 import type { Platform } from "@/lib/media/types";
 import {
@@ -46,7 +47,7 @@ export function PlayerFrame({ src, title }: { src: string; title: string }) {
 }
 
 export default function LiveSectionMedia() {
-  const t = useTranslations("app.media.live");
+  const t = useContentT("app.media.live");
   const live = useLive();
   const { channels } = useMedia();
   const [picked, setPicked] = useState<Platform | null>(null);
@@ -120,21 +121,21 @@ export default function LiveSectionMedia() {
               {source?.kind === "link" && (
                 <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
                   <Radio className="h-10 w-10 text-[#E11D2E]" />
-                  <p className="text-white/80 max-w-sm">{t("verEnPlataforma")}</p>
+                  <p className="text-white/80 max-w-sm"><Tx t={t} k="verEnPlataforma" /></p>
                   <a
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-[#E11D2E] px-7 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors"
                   >
-                    {t("abrir")} <ExternalLink className="h-4 w-4" />
+                    <Tx t={t} k="abrir" /> <ExternalLink className="h-4 w-4" />
                   </a>
                 </div>
               )}
               {!source && (
                 <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
                   <Radio className="h-10 w-10 text-[#E11D2E]" />
-                  <p className="text-white/80 max-w-sm">{t("verEnPlataforma")}</p>
+                  <p className="text-white/80 max-w-sm"><Tx t={t} k="verEnPlataforma" /></p>
                   {(channels.youtubeChannelUrl || channels.facebookPageUrl) && (
                     <a
                       href={channels.youtubeChannelUrl || channels.facebookPageUrl}
@@ -142,7 +143,7 @@ export default function LiveSectionMedia() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-[#E11D2E] px-7 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors"
                     >
-                      {t("abrir")} <ExternalLink className="h-4 w-4" />
+                      <Tx t={t} k="abrir" /> <ExternalLink className="h-4 w-4" />
                     </a>
                   )}
                 </div>
@@ -155,7 +156,7 @@ export default function LiveSectionMedia() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
                 </span>
-                {t("estadoEnVivo")}
+                <Tx t={t} k="estadoEnVivo" />
               </span>
               <h3 className="truncate font-bold text-white">{titleText}</h3>
             </div>

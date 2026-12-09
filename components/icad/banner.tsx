@@ -1,10 +1,12 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 import Image from "next/image";
 
 export function Banner() {
-  const t = useTranslations("app.index.banner");
+  const t = useContentT("app.index.banner");
+  const logo = useSiteImage("home", "banner.logo", "/assets/iglesia.png");
   return (
     <section className="relative h-screen overflow-hidden">
       {/* Video de fondo */}
@@ -26,12 +28,12 @@ export function Banner() {
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
         {/* Texto superior */}
         <span className="mb-6 text-sm md:text-lg tracking-[8px] text-white uppercase">
-          {t("bienvenidos")}
+          <Tx t={t} k="bienvenidos" />
         </span>
 
         {/* Logo principal */}
         <Image
-          src="/assets/iglesia.png"
+          src={logo}
           alt="Logo Iglesia Canaán"
           width={600}
           height={600}
@@ -51,7 +53,7 @@ export function Banner() {
           {/* Esquina inferior derecha */}
           <span className="absolute -bottom-2 -right-2 w-6 h-6 border-r-2 border-b-2 border-white transition-all duration-300 group-hover:w-8 group-hover:h-8"></span>
 
-          <span className="relative z-10">{t("btnVerMas")}</span>
+          <span className="relative z-10"><Tx t={t} k="btnVerMas" /></span>
         </a>
 
       </div>

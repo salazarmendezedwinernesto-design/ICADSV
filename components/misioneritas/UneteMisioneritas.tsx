@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteGallery, useSiteLink } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
-export default function UneteMisioneritas() {
-  const t = useTranslations("app.misioneritas.unete");
-  const fotos = [
+const FOTOS_ORIGINALES = [
     "/assets/ninos/misioneritas1.jpg",
     "/assets/ninos/misioneritas 3.jpeg",
     "/assets/ninos/misioneritas 4.jpeg",
@@ -16,6 +15,11 @@ export default function UneteMisioneritas() {
     "/assets/ninos/misioneritas 8.jpeg",
   ];
 
+export default function UneteMisioneritas() {
+  const t = useContentT("app.misioneritas.unete");
+  const fotos = useSiteGallery("misioneritas", "unete.fotos", FOTOS_ORIGINALES);
+  const whatsapp = useSiteLink("misioneritas", "unete.whatsapp", "");
+
   return (
     <SafeComponent>
       <section className="py-24 bg-[#F3FBFD] overflow-hidden">
@@ -23,20 +27,29 @@ export default function UneteMisioneritas() {
           {/* Lado izquierdo: Texto */}
           <div className="flex-1 space-y-6">
             <h2 className="text-5xl font-extrabold text-[#0B1F4D] uppercase tracking-tight leading-tight">
-              {t("titulo")}{" "}
-              <span className="text-[#0E9BC7]">{t("tituloResaltado")}</span>
+              <Tx t={t} k="titulo" />{" "}
+              <span className="text-[#0E9BC7]"><Tx t={t} k="tituloResaltado" /></span>
             </h2>
-            <p className="text-gray-600 text-lg max-w-lg">{t("parrafo")}</p>
+            <p className="text-gray-600 text-lg max-w-lg"><Tx t={t} k="parrafo" /></p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <a
                 href="#descripcion"
                 className="inline-flex items-center justify-center px-8 py-4 bg-[#0E9BC7] text-white font-bold uppercase tracking-wider hover:bg-[#0B1F4D] transition-all"
               >
-                {t("btnConocerPrograma")}
+                <Tx t={t} k="btnConocerPrograma" />
               </a>
-              <button className="px-8 py-4 border-2 border-[#0B1F4D] text-[#0B1F4D] font-bold uppercase tracking-wider hover:bg-[#0B1F4D] hover:text-white transition-all">
-                {t("btnWhatsapp")}
-              </button>
+              {whatsapp ? (
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-8 py-4 border-2 border-[#0B1F4D] text-[#0B1F4D] font-bold uppercase tracking-wider hover:bg-[#0B1F4D] hover:text-white transition-all"
+                >
+                  <Tx t={t} k="btnWhatsapp" />
+                </a>
+              ) : (
+                <button className="px-8 py-4 border-2 border-[#0B1F4D] text-[#0B1F4D] font-bold uppercase tracking-wider hover:bg-[#0B1F4D] hover:text-white transition-all"><Tx t={t} k="btnWhatsapp" /></button>
+              )}
             </div>
           </div>
 

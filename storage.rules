@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// Videos subidos desde el panel (Multimedia). Requiere activar Firebase
+// Storage (plan Blaze). Cualquier persona puede verlos; solo quienes tienen
+// un perfil en el panel pueden subirlos o borrarlos.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function hasPanelProfile() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.token.email.lower()));
+    }
+
+    match /videos/{file} {
+      allow read: if true;
+      allow create: if hasPanelProfile()
+        && request.resource.size < 300 * 1024 * 1024
+        && request.resource.contentType.matches('video/.*');
+      allow delete: if hasPanelProfile();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

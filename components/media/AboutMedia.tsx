@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 
 export default function AboutMedia() {
-  const t = useTranslations("app.media.about");
+  const t = useContentT("app.media.about");
+  const foto = useSiteImage("media", "about.foto", "/assets/media/equipo.jpg");
   const paragraphs = [t("parrafo1"), t("parrafo2"), t("parrafo3")];
 
   return (
@@ -21,10 +23,10 @@ export default function AboutMedia() {
           transition={{ duration: 0.7 }}
         >
           <span className="inline-block text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#E11D2E] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 text-[#0A0A0A] leading-tight">
-            {t("titulo")} <span className="text-[#E11D2E]">{t("tituloResaltado")}</span>
+            <Tx t={t} k="titulo" /> <span className="text-[#E11D2E]"><Tx t={t} k="tituloResaltado" /></span>
           </h2>
           <div className="space-y-4">
             {paragraphs.map((p, i) => (
@@ -50,7 +52,7 @@ export default function AboutMedia() {
           <div className="absolute -top-3 -right-3 w-full h-full rounded-2xl border-2 border-[#E11D2E]" />
           <div className="relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/5">
             <Image
-              src="/assets/media/equipo.jpg"
+              src={foto}
               alt={t("fotoAlt")}
               width={1280}
               height={960}
@@ -59,7 +61,7 @@ export default function AboutMedia() {
             />
             <div className="absolute bottom-0 inset-x-0 bg-linear-to-t from-black/85 to-transparent px-5 py-4">
               <p className="text-white text-sm sm:text-base font-medium">
-                {t("fotoCaption")}
+                <Tx t={t} k="fotoCaption" />
               </p>
             </div>
           </div>

@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 import { ExternalLink, Play, X } from "lucide-react";
 import type { Transmission } from "@/lib/media/types";
 import { parseYouTubeId, youtubeThumb } from "@/lib/media/video";
@@ -42,7 +44,7 @@ function Thumb({ item, label }: { item: Transmission; label: string }) {
 }
 
 export default function ArchiveMedia() {
-  const t = useTranslations("app.media.archive");
+  const t = useContentT("app.media.archive");
   const locale = useLocale();
   const { transmissions, ready } = useMedia();
   // null = todos los programas
@@ -133,7 +135,7 @@ export default function ArchiveMedia() {
             ))}
           </div>
         ) : transmissions.length === 0 ? (
-          <p className="text-center text-gray-500 py-12">{t("vacio")}</p>
+          <p className="text-center text-gray-500 py-12"><Tx t={t} k="vacio" /></p>
         ) : (
           <>
             <div className="mb-12 flex flex-col items-center gap-4">
@@ -184,7 +186,7 @@ export default function ArchiveMedia() {
                               {programLabel(item.program)}
                             </span>
                             <span className="shrink-0 text-gray-400">
-                              {t(`plataformas.${item.platform}`)}
+                              <Tx t={t} k={`plataformas.${item.platform}`} />
                             </span>
                           </div>
                           <h4 className="mt-2 font-extrabold text-[#0A0A0A] leading-snug line-clamp-2">
@@ -199,7 +201,7 @@ export default function ArchiveMedia() {
             </div>
 
             {filtered.length === 0 && (
-              <p className="text-center text-gray-500 py-12">{t("sinResultados")}</p>
+              <p className="text-center text-gray-500 py-12"><Tx t={t} k="sinResultados" /></p>
             )}
 
             {visible < filtered.length && (
@@ -208,7 +210,7 @@ export default function ArchiveMedia() {
                   onClick={() => setVisible((v) => v + PAGE_SIZE)}
                   className="inline-flex items-center justify-center px-8 py-4 bg-[#0A0A0A] text-white font-bold uppercase tracking-wider hover:bg-[#E11D2E] transition-all"
                 >
-                  {t("verMas")}
+                  <Tx t={t} k="verMas" />
                 </button>
               </div>
             )}
@@ -249,7 +251,7 @@ export default function ArchiveMedia() {
                     rel="noopener noreferrer"
                     className="mt-1 inline-flex items-center gap-1 text-xs text-white/50 hover:text-white"
                   >
-                    {t("abrirOriginal")} <ExternalLink className="h-3 w-3" />
+                    <Tx t={t} k="abrirOriginal" /> <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
                 <button

@@ -248,7 +248,8 @@
       "titulo": "titulo",
       "banner": {
         "bienvenidas": "Bienvenidas",
-        "saberMas": "SABER MÁS"
+        "saberMas": "SABER MÁS",
+        "logoAlt": "Logo de Misioneritas"
       },
       "hero": {
         "kicker": "Ministerio de Nuevas Generaciones",

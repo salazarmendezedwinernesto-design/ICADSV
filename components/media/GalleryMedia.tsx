@@ -3,13 +3,13 @@
 import { SectionTitle } from "./SectionTitle";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useContentT } from "@/lib/content/hooks";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useMedia } from "./MediaDataProvider";
 
 export default function GalleryMedia() {
   const { gallery: photos } = useMedia();
-  const t = useTranslations("app.media.gallery");
+  const t = useContentT("app.media.gallery");
   const [index, setIndex] = useState<number | null>(null);
 
   useEffect(() => {

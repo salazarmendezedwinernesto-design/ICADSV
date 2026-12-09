@@ -1,8 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 
 export default function QuienesSomosEdc() {
-  const t = useTranslations("app.edc.quienesSomos");
+  const t = useContentT("app.edc.quienesSomos");
+  const foto = useSiteImage("edc", "quienesSomos.foto", "/assets/jovenes/jovenes 0.jpg");
   return (
     <section
       id="quienes-somos"
@@ -12,27 +16,27 @@ export default function QuienesSomosEdc() {
         {/* Texto */}
         <div>
           <span className="inline-block text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#085FE1] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 text-[#251E40] leading-tight">
-            {t("titulo")}{" "}
-            <span className="text-[#085FE1]">{t("tituloResaltado")}</span>
+            <Tx t={t} k="titulo" />{" "}
+            <span className="text-[#085FE1]"><Tx t={t} k="tituloResaltado" /></span>
           </h2>
           <p className="text-base sm:text-lg leading-relaxed mb-4 text-gray-700">
-            {t("parrafo1")}
+            <Tx t={t} k="parrafo1" />
           </p>
           <p className="text-base sm:text-lg leading-relaxed mb-4 text-gray-700">
-            {t("parrafo2")}
+            <Tx t={t} k="parrafo2" />
           </p>
           <p className="text-base sm:text-lg leading-relaxed text-gray-700">
-            {t("parrafo3")}
+            <Tx t={t} k="parrafo3" />
           </p>
 
           <a
             href="#actividades"
             className="inline-flex items-center justify-center mt-8 px-8 py-4 bg-[#FFC107] text-[#251E40] font-bold uppercase tracking-wider hover:bg-[#251E40] hover:text-white transition-all"
           >
-            {t("btnConocerMas")}
+            <Tx t={t} k="btnConocerMas" />
           </a>
         </div>
 
@@ -41,7 +45,7 @@ export default function QuienesSomosEdc() {
           <div className="absolute -top-3 -left-3 w-full h-full rounded-2xl border-2 border-[#085FE1]" />
           <div className="relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
             <Image
-              src="/assets/jovenes/jovenes 0.jpg"
+              src={foto}
               alt={t("fotoAlt")}
               width={900}
               height={700}
@@ -49,7 +53,7 @@ export default function QuienesSomosEdc() {
             />
             <div className="absolute bottom-0 inset-x-0 bg-linear-to-t from-[#251E40]/80 to-transparent px-5 py-4">
               <p className="text-white text-sm sm:text-base font-medium">
-                {t("fotoCaption")}
+                <Tx t={t} k="fotoCaption" />
               </p>
             </div>
           </div>

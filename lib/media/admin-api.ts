@@ -27,6 +27,7 @@ export async function saveLive(live: LiveConfig, previous?: LiveConfig) {
     youtubeUrl: normalizeHttpUrl(text(live.youtubeUrl, 500)),
     facebookUrl: normalizeHttpUrl(text(live.facebookUrl, 500)),
     primary: live.primary === "facebook" ? "facebook" : "youtube",
+    showInSchedule: live.showInSchedule !== false,
     liveSince: live.isLive ? (turningOn ? Date.now() : live.liveSince || Date.now()) : 0,
     updatedAt: Date.now(),
   };
@@ -59,10 +60,50 @@ export async function saveTransmission(t: TransmissionInput) {
     platform: t.platform === "facebook" ? "facebook" : "youtube",
     url: normalizeHttpUrl(text(t.url, 500)),
   };
-  if (!data.program) throw new Error("Escribe el nombre del programa.");
+  // Un programa nuevo siempre lleva nombre; las que ya existian sin programa se pueden seguir editando.
+  if (!data.program && !t.id) throw new Error("Escribe el nombre del programa.");
   if (!data.title || !data.url) throw new Error("Falta el titulo o el enlace.");
   if (t.id) await setDoc(doc(db, "transmissions", t.id), data);
   else await addDoc(collection(db, "transmissions"), data);
+}
+
+// ---------- Lista de programas (para corregir o borrar nombres) ----------
+
+// Guarda la lista de programas que se ofrece al agregar una transmision.
+export async function savePrograms(names: string[]) {
+  const { db, doc, setDoc } = await fs();
+  const clean = Array.from(new Set(names.map((n) => text(n, 80)).filter(Boolean)));
+  await setDoc(doc(db, "media", "programs"), { names: clean, updatedAt: Date.now() });
+}
+
+// Cambia el programa de todas las transmisiones que tienen oldName.
+async function reassignProgram(oldName: string, newName: string) {
+  const { db, collection, query, where, getDocs, writeBatch } = await fs();
+  const snap = await getDocs(query(collection(db, "transmissions"), where("program", "==", oldName)));
+  let batch = writeBatch(db);
+  let n = 0;
+  for (const d of snap.docs) {
+    batch.update(d.ref, { program: newName });
+    if (++n % 400 === 0) {
+      await batch.commit();
+      batch = writeBatch(db);
+    }
+  }
+  await batch.commit();
+}
+
+// Corrige el nombre de un programa en todas sus transmisiones y en la lista.
+export async function renameProgram(oldName: string, newName: string, names: string[]) {
+  const to = text(newName, 80);
+  if (!to) throw new Error("Escribe el nombre del programa.");
+  await reassignProgram(oldName, to);
+  await savePrograms(names.map((n) => (n === oldName ? to : n)));
+}
+
+// Quita un programa de la lista; sus transmisiones quedan "Sin programa".
+export async function removeProgram(name: string, names: string[]) {
+  await reassignProgram(name, "");
+  await savePrograms(names.filter((n) => n !== name));
 }
 
 export async function deleteTransmission(id: string) {

@@ -2,7 +2,8 @@
 
 import { BookOpen, HeartHandshake, Users, Heart, Sprout } from "lucide-react";
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
 // Paleta corporativa: Azul (fidelidad/verdad), Rojo (sangre de Cristo/fuego del
@@ -26,20 +27,20 @@ const ITEMS = [
 ] as const;
 
 export default function QueEncontrarasEscuelaBiblica() {
-  const t = useTranslations("app.escuelaBiblica.queEncontraras");
+  const t = useContentT("app.escuelaBiblica.queEncontraras");
 
   return (
     <SafeComponent>
       <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <span className="block text-center text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#B8860B] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4 text-[#0B1F4D]">
-            {t("titulo")}
+            <Tx t={t} k="titulo" />
           </h2>
           <p className="text-center text-gray-600 max-w-2xl mx-auto mb-12 sm:mb-16">
-            {t("subtitulo")}
+            <Tx t={t} k="subtitulo" />
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -71,10 +72,10 @@ export default function QueEncontrarasEscuelaBiblica() {
                     className="text-lg font-bold mb-2"
                     style={{ color: item.color }}
                   >
-                    {t(`items.${item.key}.titulo`)}
+                    <Tx t={t} k={`items.${item.key}.titulo`} />
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    {t(`items.${item.key}.descripcion`)}
+                    <Tx t={t} k={`items.${item.key}.descripcion`} />
                   </p>
                 </div>
               </motion.div>

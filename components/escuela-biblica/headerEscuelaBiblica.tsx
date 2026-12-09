@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 
 export function HeaderEscuelaBiblica() {
-  const t = useTranslations("app.nav");
+  const t = useContentT("app.nav");
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -62,13 +63,13 @@ export function HeaderEscuelaBiblica() {
         {/* Desktop Menu */}
         <nav className="hidden md:flex gap-1 items-center ml-auto">
           <Link href="/" className={menuLinkClasses}>
-            {t("inicio")}
+            <Tx t={t} k="inicio" />
           </Link>
 
           {/* Nuevas Generaciones Dropdown */}
           <div className="relative group">
             <button className={menuLinkClasses}>
-              {t("nuevasGeneraciones")}
+              <Tx t={t} k="nuevasGeneraciones" />
             </button>
             <div className="absolute left-0 top-full pt-2 w-56 hidden group-hover:block">
               <div className="rounded-lg overflow-hidden bg-white shadow-[0_10px_30px_rgba(11,31,77,0.25)] ring-1 ring-[#0B1F4D]/10 border-t-2 border-[#2563EB]">
@@ -76,44 +77,44 @@ export function HeaderEscuelaBiblica() {
                   href="/explopage"
                   className="block px-4 py-2.5 text-sm text-[#0B1F4D] font-medium hover:bg-[#2563EB]/5 hover:text-[#2563EB] transition-colors"
                 >
-                  {t("exploradoresDelRey")}
+                  <Tx t={t} k="exploradoresDelRey" />
                 </Link>
                 <Link
                   href="/nuevas-generaciones/misioneritas"
                   className="block px-4 py-2.5 text-sm text-[#0B1F4D] font-medium hover:bg-[#2563EB]/5 hover:text-[#2563EB] transition-colors"
                 >
-                  {t("misioneritas")}
+                  <Tx t={t} k="misioneritas" />
                 </Link>
                 <Link
                   href="/escuelaBiblica"
                   className="block px-4 py-2.5 text-sm text-[#0B1F4D] font-medium hover:bg-[#2563EB]/5 hover:text-[#2563EB] transition-colors"
                 >
-                  {t("escuelaBiblica")}
+                  <Tx t={t} k="escuelaBiblica" />
                 </Link>
                 <Link
                   href="/EDC"
                   className="block px-4 py-2.5 text-sm text-[#0B1F4D] font-medium hover:bg-[#2563EB]/5 hover:text-[#2563EB] transition-colors"
                 >
-                  {t("embajadoresDeCristo")}
+                  <Tx t={t} k="embajadoresDeCristo" />
                 </Link>
               </div>
             </div>
           </div>
 
           <Link href="/fraternidad" className={menuLinkClasses}>
-            {t("fraternidad")}
+            <Tx t={t} k="fraternidad" />
           </Link>
 
           <Link href="/concilio" className={menuLinkClasses}>
-            {t("concilio")}
+            <Tx t={t} k="concilio" />
           </Link>
 
           <Link href="/misiones" className={menuLinkClasses}>
-            {t("misiones")}
+            <Tx t={t} k="misiones" />
           </Link>
 
           <Link href="/media" className={menuLinkClasses}>
-            {t("media")}
+            <Tx t={t} k="media" />
           </Link>
         </nav>
 
@@ -134,7 +135,7 @@ export function HeaderEscuelaBiblica() {
           className={mobileLinkClasses}
           onClick={() => setIsOpen(false)}
         >
-          {t("inicio")}
+          <Tx t={t} k="inicio" />
         </Link>
 
         {/* Mobile Nuevas Generaciones */}
@@ -143,7 +144,7 @@ export function HeaderEscuelaBiblica() {
             onClick={() => setIsOpen(isOpen)}
             className="w-full text-left px-5 py-2.5 text-sm text-[#0B1F4D] font-semibold transition hover:bg-[#0B1F4D]/5 active:scale-[0.98] active:bg-[#0B1F4D]/10"
           >
-            {t("nuevasGeneraciones")}
+            <Tx t={t} k="nuevasGeneraciones" />
           </button>
           <div className={mobileSubmenuBg}>
             <Link
@@ -151,28 +152,28 @@ export function HeaderEscuelaBiblica() {
               className={mobileSubLinkClasses}
               onClick={() => setIsOpen(false)}
             >
-              {t("exploradoresDelRey")}
+              <Tx t={t} k="exploradoresDelRey" />
             </Link>
             <Link
               href="/nuevas-generaciones/misioneritas"
               className={mobileSubLinkClasses}
               onClick={() => setIsOpen(false)}
             >
-              {t("misioneritas")}
+              <Tx t={t} k="misioneritas" />
             </Link>
             <Link
               href="/escuelaBiblica"
               className={mobileSubLinkClasses}
               onClick={() => setIsOpen(false)}
             >
-              {t("escuelaBiblica")}
+              <Tx t={t} k="escuelaBiblica" />
             </Link>
             <Link
               href="/EDC"
               className={mobileSubLinkClasses}
               onClick={() => setIsOpen(false)}
             >
-              {t("embajadoresDeCristo")}
+              <Tx t={t} k="embajadoresDeCristo" />
             </Link>
           </div>
         </div>
@@ -182,7 +183,7 @@ export function HeaderEscuelaBiblica() {
           className={mobileLinkClasses}
           onClick={() => setIsOpen(false)}
         >
-          {t("fraternidad")}
+          <Tx t={t} k="fraternidad" />
         </Link>
 
         <Link
@@ -190,7 +191,7 @@ export function HeaderEscuelaBiblica() {
           className={mobileLinkClasses}
           onClick={() => setIsOpen(false)}
         >
-          {t("concilio")}
+          <Tx t={t} k="concilio" />
         </Link>
 
         <Link
@@ -198,7 +199,7 @@ export function HeaderEscuelaBiblica() {
           className={mobileLinkClasses}
           onClick={() => setIsOpen(false)}
         >
-          {t("misiones")}
+          <Tx t={t} k="misiones" />
         </Link>
 
         <Link
@@ -206,7 +207,7 @@ export function HeaderEscuelaBiblica() {
           className={mobileLinkClasses}
           onClick={() => setIsOpen(false)}
         >
-          {t("media")}
+          <Tx t={t} k="media" />
         </Link>
       </nav>
     </div>

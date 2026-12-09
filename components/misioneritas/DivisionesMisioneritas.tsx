@@ -2,7 +2,8 @@
 
 import { Rainbow, Flower2, Heart, Star } from "lucide-react";
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
 const DIVISIONES = [
@@ -33,19 +34,19 @@ const DIVISIONES = [
 ] as const;
 
 export default function DivisionesMisioneritas() {
-  const t = useTranslations("app.misioneritas.divisiones");
+  const t = useContentT("app.misioneritas.divisiones");
   return (
     <SafeComponent>
       <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <span className="block text-center text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#0E7BA3] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4 text-[#0B1F4D]">
-            {t("titulo")}
+            <Tx t={t} k="titulo" />
           </h2>
           <p className="text-center text-gray-600 max-w-2xl mx-auto mb-12 sm:mb-16">
-            {t("parrafo")}
+            <Tx t={t} k="parrafo" />
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -78,13 +79,13 @@ export default function DivisionesMisioneritas() {
                     className="text-xl font-bold mb-1"
                     style={{ color: d.color }}
                   >
-                    {t(`items.${d.key}.nombre`)}
+                    <Tx t={t} k={`items.${d.key}.nombre`} />
                   </h3>
                   <p className="text-gray-500 text-xs sm:text-sm tracking-wide uppercase mb-3">
-                    {t(`items.${d.key}.sub`)}
+                    <Tx t={t} k={`items.${d.key}.sub`} />
                   </p>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    {t(`items.${d.key}.descripcion`)}
+                    <Tx t={t} k={`items.${d.key}.descripcion`} />
                   </p>
                 </div>
 
@@ -98,7 +99,7 @@ export default function DivisionesMisioneritas() {
           </div>
 
           <p className="text-center text-xs sm:text-sm text-gray-400 mt-10 italic">
-            {t("notaFinal")}
+            <Tx t={t} k="notaFinal" />
           </p>
         </div>
       </section>

@@ -3,34 +3,119 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Solo estas cuentas pueden modificar el contenido. Cambia los correos
-    // por los de las personas que administraran Media.
-    function isAdmin() {
+    // ---------------------------------------------------------------
+    // CUENTAS PRINCIPALES (pastor y administrador)
+    // Cambia estos dos correos por los reales. Estas cuentas siempre
+    // tienen acceso total, aunque su perfil no exista o este desactivado,
+    // asi nunca te quedas sin poder entrar al panel.
+    // Crea ambas cuentas en Firebase > Authentication > Users.
+    // ---------------------------------------------------------------
+    function isOwner() {
       return request.auth != null
-        && request.auth.token.email in [
-          'CAMBIA-ESTE-CORREO@gmail.com'
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in [
+          'salazarmendezedwinernesto@gmail.com'
         ];
     }
 
-    // Estado de la transmision y canales
+    // Perfil de quien esta conectado: users/{correo-en-minusculas}
+    function profilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.token.email.lower());
+    }
+
+    function hasActiveProfile() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && exists(profilePath())
+        && get(profilePath()).data.active == true;
+    }
+
+    // Pastor y administrador: acceso a todo.
+    function isFullAccess() {
+      return isOwner()
+        || (hasActiveProfile()
+            && get(profilePath()).data.role in ['admin', 'pastor']);
+    }
+
+    // Encargado de ministerio: solo las paginas marcadas en su perfil.
+    function canEditPage(pageId) {
+      return isFullAccess()
+        || (hasActiveProfile()
+            && get(profilePath()).data.role == 'ministry'
+            && pageId in get(profilePath()).data.pages);
+    }
+
+    // Usuarios y permisos
+    match /users/{email} {
+      allow get: if request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == email;
+      allow list: if isFullAccess();
+      allow create, update, delete: if isFullAccess();
+    }
+
+    // Textos, enlaces y referencias a fotos de cada pagina
+    match /content/{pageId} {
+      allow read: if true;
+      allow write: if canEditPage(pageId);
+    }
+
+    // Fotos completas. El id empieza con su origen:
+    //   "lib__..."  -> biblioteca multimedia (cualquier persona con acceso)
+    //   "edc__..."  -> fotos antiguas subidas directo a una pagina
+    function imagePrefix(imageId) {
+      return imageId.split('__')[0];
+    }
+
+    function canWriteImage(imageId) {
+      return imagePrefix(imageId) == 'lib'
+        ? (isOwner() || hasActiveProfile())
+        : canEditPage(imagePrefix(imageId));
+    }
+
+    function isCreator() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && resource.data.createdBy == request.auth.token.email.lower();
+    }
+
+    match /contentImages/{imageId} {
+      allow read: if true;
+      allow create, update: if canWriteImage(imageId)
+        && request.resource.data.src is string
+        && request.resource.data.src.size() < 700000;
+      allow delete: if canWriteImage(imageId) && (isFullAccess() || isCreator());
+    }
+
+    // Biblioteca multimedia (miniaturas y datos de fotos y videos)
+    match /library/{itemId} {
+      allow read: if isOwner() || hasActiveProfile();
+      allow create: if (isOwner() || hasActiveProfile())
+        && request.resource.data.thumb is string
+        && request.resource.data.thumb.size() < 200000;
+      allow update: if false;
+      allow delete: if isFullAccess() || (hasActiveProfile() && isCreator());
+    }
+
+    // Ministerio de Media (transmision, canales, archivo, proyectos, galeria)
     match /media/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if canEditPage('media');
     }
 
     match /transmissions/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if canEditPage('media');
     }
 
     match /projects/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if canEditPage('media');
     }
 
     match /gallery/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if canEditPage('media');
     }
 
     // Todo lo demas queda cerrado

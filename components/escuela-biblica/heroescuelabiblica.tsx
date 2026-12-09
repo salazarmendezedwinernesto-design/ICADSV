@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 import { motion } from "framer-motion";
 import SafeComponent from "../icad/SafeComponent";
 
 export default function HeroEscuelaBiblica() {
-  const t = useTranslations("app.escuelaBiblica.hero");
+  const t = useContentT("app.escuelaBiblica.hero");
+  const foto = useSiteImage("escuelaBiblica", "hero.foto", "/assets/ninos/maestros.jpeg");
 
   return (
     <SafeComponent>
@@ -23,17 +25,17 @@ export default function HeroEscuelaBiblica() {
             transition={{ duration: 0.6 }}
           >
             <span className="inline-block text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#B8860B] mb-3">
-              {t("kicker")}
+              <Tx t={t} k="kicker" />
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 text-[#0B1F4D] leading-tight">
-              {t("titulo")}{" "}
-              <span className="text-[#B8860B]">{t("tituloResaltado")}</span>
+              <Tx t={t} k="titulo" />{" "}
+              <span className="text-[#B8860B]"><Tx t={t} k="tituloResaltado" /></span>
             </h2>
             <p className="text-base sm:text-lg leading-relaxed mb-4 text-gray-700">
-              {t("parrafo1")}
+              <Tx t={t} k="parrafo1" />
             </p>
             <p className="text-base sm:text-lg leading-relaxed mb-8 text-gray-700">
-              {t("parrafo2")}
+              <Tx t={t} k="parrafo2" />
             </p>
 
             {/* Cita bíblica integrada en la descripción */}
@@ -45,10 +47,10 @@ export default function HeroEscuelaBiblica() {
               className="relative border-l-4 border-[#C8102E] bg-[#0B1F4D] rounded-r-xl px-6 py-5 shadow-md"
             >
               <p className="text-base sm:text-lg text-white italic leading-relaxed">
-                &ldquo;{t("cita")}&rdquo;
+                &ldquo;<Tx t={t} k="cita" />&rdquo;
               </p>
               <span className="block mt-3 text-xs sm:text-sm font-bold tracking-[3px] uppercase text-[#ffffff]">
-                {t("citaReferencia")}
+                <Tx t={t} k="citaReferencia" />
               </span>
             </motion.div>
           </motion.div>
@@ -64,7 +66,7 @@ export default function HeroEscuelaBiblica() {
             <div className="absolute -top-3 -left-3 w-full h-full rounded-2xl border-2 border-[#ffffff]" />
             <div className="relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
               <Image
-                src="/assets/ninos/maestros.jpeg"
+                src={foto}
                 alt={t("fotoAlt")}
                 width={900}
                 height={700}
@@ -72,7 +74,7 @@ export default function HeroEscuelaBiblica() {
               />
               <div className="absolute bottom-0 inset-x-0 bg-linear-to-t from-[#0B1F4D]/85 to-transparent px-5 py-4">
                 <p className="text-white text-sm sm:text-base font-medium">
-                  {t("fotoCaption")}
+                  <Tx t={t} k="fotoCaption" />
                 </p>
               </div>
             </div>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import AdminApp from "@/components/media-admin/AdminApp";
+import AdminApp from "@/components/admin/AdminApp";
 
 export const metadata: Metadata = {
-  title: "Panel de Media | ICAD",
+  title: "Administración | ICAD",
   robots: { index: false, follow: false },
 };
 

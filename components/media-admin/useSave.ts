@@ -7,7 +7,7 @@ export function friendlyError(e: unknown): string {
   const err = e as { code?: string; message?: string };
   const code = err?.code ?? "";
   if (code.includes("permission-denied"))
-    return "Tu cuenta no tiene permiso para guardar. Revisa que tu correo este en las reglas de Firestore.";
+    return "Tu cuenta no tiene permiso para guardar esto. Pide al pastor o al administrador que revise tus accesos.";
   if (code.includes("unavailable") || code.includes("network"))
     return "Sin conexion. Revisa tu internet e intenta de nuevo.";
   if (code.includes("resource-exhausted"))

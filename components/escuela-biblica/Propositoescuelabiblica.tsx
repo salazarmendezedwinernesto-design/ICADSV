@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
 export default function PropositoEscuelaBiblica() {
-  const t = useTranslations("app.escuelaBiblica.proposito");
+  const t = useContentT("app.escuelaBiblica.proposito");
 
   return (
     <SafeComponent>
@@ -15,10 +16,10 @@ export default function PropositoEscuelaBiblica() {
 
         <div className="max-w-4xl mx-auto relative text-center">
           <span className="block text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#F2B705] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-8 text-white">
-            {t("titulo")}
+            <Tx t={t} k="titulo" />
           </h2>
 
           <motion.div
@@ -29,7 +30,7 @@ export default function PropositoEscuelaBiblica() {
             className="bg-white/6 backdrop-blur-sm border border-white/10 rounded-2xl px-6 sm:px-10 py-8 sm:py-10"
           >
             <p className="text-base sm:text-lg text-[#CFE9F2] leading-relaxed">
-              {t("texto")}
+              <Tx t={t} k="texto" />
             </p>
           </motion.div>
         </div>

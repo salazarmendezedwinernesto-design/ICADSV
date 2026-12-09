@@ -10,7 +10,9 @@ function useLiveToday(dayOfWeek: number) {
   const [today] = useState(() => new Date().getDay());
   const { live, channels, liveActive } = useMediaState(false);
   const info = toPublicLive(live, channels, liveActive);
-  const show = today === dayOfWeek && info.isLive && !!info.openUrl;
+  // showInSchedule apagado = culto fuera de horario: no se mezcla con los servicios de la semana.
+  const show =
+    live.showInSchedule !== false && today === dayOfWeek && info.isLive && !!info.openUrl;
   return { show, url: info.openUrl };
 }
 
@@ -27,9 +29,31 @@ export function ServiceMessage({
   return show ? null : <>{message}</>;
 }
 
+// Estado del servicio de hoy: mientras hay transmision en vivo solo se ve el boton
+// (sin "Culto finalizado" ni "Faltan..."); si no, se ve el mensaje de siempre.
+export function ServiceLiveStatus({
+  message,
+  dayOfWeek,
+}: {
+  message: string;
+  dayOfWeek: number;
+}) {
+  const { show, url } = useLiveToday(dayOfWeek);
+  return (
+    <>
+      {show ? null : message}
+      <LiveButton show={show} url={url} />
+    </>
+  );
+}
+
 // Boton de transmision: aparece solo cuando hay transmision activa en el culto de hoy.
 export function LiveServiceButton({ dayOfWeek }: { dayOfWeek: number }) {
   const { show, url } = useLiveToday(dayOfWeek);
+  return <LiveButton show={show} url={url} />;
+}
+
+function LiveButton({ show, url }: { show: boolean; url: string }) {
   return (
     <AnimatePresence>
       {show && (

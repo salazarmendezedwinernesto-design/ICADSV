@@ -3,7 +3,14 @@
 
 const MAX_CHARS = 620_000;
 
-export async function compressImage(file: File): Promise<string> {
+interface Options {
+  // Logos y emblemas: conserva el fondo transparente (WebP/PNG) en vez de
+  // pintarlo de blanco como JPEG.
+  transparent?: boolean;
+  maxSide?: number;
+}
+
+export async function compressImage(file: File, opts: Options = {}): Promise<string> {
   if (!file.type.startsWith("image/")) {
     throw new Error("El archivo no es una imagen.");
   }
@@ -15,8 +22,8 @@ export async function compressImage(file: File): Promise<string> {
     throw new Error("No se pudo leer la foto. Usa JPG, PNG o WebP.");
   });
 
-  let side = 1400;
-  for (let attempt = 0; attempt < 6; attempt++) {
+  let side = opts.maxSide ?? 1400;
+  for (let attempt = 0; attempt < 7; attempt++) {
     const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
     const w = Math.max(1, Math.round(bitmap.width * scale));
     const h = Math.max(1, Math.round(bitmap.height * scale));
@@ -25,12 +32,17 @@ export async function compressImage(file: File): Promise<string> {
     canvas.height = h;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Tu navegador no puede procesar la foto.");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, w, h);
+    if (!opts.transparent) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+    }
     ctx.drawImage(bitmap, 0, 0, w, h);
 
-    for (const quality of [0.82, 0.72, 0.62, 0.52]) {
-      const data = canvas.toDataURL("image/jpeg", quality);
+    const attempts: [string, number][] = opts.transparent
+      ? [["image/webp", 0.85], ["image/webp", 0.7], ["image/png", 1]]
+      : [["image/jpeg", 0.82], ["image/jpeg", 0.72], ["image/jpeg", 0.62], ["image/jpeg", 0.52]];
+    for (const [type, quality] of attempts) {
+      const data = canvas.toDataURL(type, quality);
       if (data.length <= MAX_CHARS) {
         bitmap.close?.();
         return data;

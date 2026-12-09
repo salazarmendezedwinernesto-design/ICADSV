@@ -1,19 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteGallery, useSiteLink } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
+const FOTOS_ORIGINALES = [
+  "/assets/ninos/Cuervos1.jpg",
+  "/assets/ninos/cuervos2.jpg",
+  "/assets/ninos/cuervos3.jpg",
+  "/assets/ninos/cuervos5.jpg",
+  "/assets/ninos/cuervos6.jpg",
+  "/assets/ninos/cuervos8.jpg",
+];
+
 export default function UneteExplo() {
-  const t = useTranslations("app.explopage.uneteExplo");
-  const fotos = [
-    "/assets/ninos/Cuervos1.jpg",
-    "/assets/ninos/cuervos2.jpg",
-    "/assets/ninos/cuervos3.jpg",
-    "/assets/ninos/cuervos5.jpg",
-    "/assets/ninos/cuervos6.jpg",
-    "/assets/ninos/cuervos8.jpg",
-  ];
+  const t = useContentT("app.explopage.uneteExplo");
+  const fotos = useSiteGallery("exploradores", "uneteExplo.fotos", FOTOS_ORIGINALES);
+  const whatsapp = useSiteLink("exploradores", "uneteExplo.whatsapp", "");
 
   return (
     <SafeComponent>
@@ -22,20 +26,29 @@ export default function UneteExplo() {
           {/* Lado izquierdo: Texto */}
           <div className="flex-1 space-y-6">
             <h2 className="text-5xl font-extrabold text-[#0B132B] uppercase tracking-tight leading-tight">
-              {t("titulo")}{" "}
-              <span className="text-[#D32F2F]">{t("tituloResaltado")}</span>
+              <Tx t={t} k="titulo" />{" "}
+              <span className="text-[#D32F2F]"><Tx t={t} k="tituloResaltado" /></span>
             </h2>
-            <p className="text-gray-600 text-lg max-w-lg">{t("parrafo")}</p>
+            <p className="text-gray-600 text-lg max-w-lg"><Tx t={t} k="parrafo" /></p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <a
                 href="#descripcion"
                 className="inline-flex items-center justify-center px-8 py-4 bg-[#D32F2F] text-white font-bold uppercase tracking-wider hover:bg-[#0B132B] transition-all"
               >
-                {t("btnConocerPrograma")}
+                <Tx t={t} k="btnConocerPrograma" />
               </a>
-              <button className="px-8 py-4 border-2 border-[#0B132B] text-[#0B132B] font-bold uppercase tracking-wider hover:bg-[#0B132B] hover:text-white transition-all">
-                {t("btnWhatsapp")}
-              </button>
+              {whatsapp ? (
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-8 py-4 border-2 border-[#0B132B] text-[#0B132B] font-bold uppercase tracking-wider hover:bg-[#0B132B] hover:text-white transition-all"
+                >
+                  <Tx t={t} k="btnWhatsapp" />
+                </a>
+              ) : (
+                <button className="px-8 py-4 border-2 border-[#0B132B] text-[#0B132B] font-bold uppercase tracking-wider hover:bg-[#0B132B] hover:text-white transition-all"><Tx t={t} k="btnWhatsapp" /></button>
+              )}
             </div>
           </div>
 

@@ -1,8 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 
 export default function SignificadoEmblema() {
-  const t = useTranslations("app.explopage.significadoEmblema");
+  const t = useContentT("app.explopage.significadoEmblema");
+  const emblema = useSiteImage("exploradores", "significadoEmblema.emblema", "/assets/ministries/exploradores.png");
   const puntos = [
     { key: "dorados", color: "#F2B705" },
     { key: "rojos", color: "#C8102E" },
@@ -15,7 +19,7 @@ export default function SignificadoEmblema() {
         <div className="flex justify-center order-1 md:order-0">
           <div className="relative w-56 h-56 sm:w-64 sm:h-64">
             <Image
-              src="/assets/ministries/exploradores.png"
+              src={emblema}
               alt={t("fotoAlt")}
               fill
               className="object-contain"
@@ -26,13 +30,13 @@ export default function SignificadoEmblema() {
 
         <div>
           <span className="inline-block text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#C8102E] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 text-[#0B1F4D] leading-tight">
-            {t("titulo")}
+            <Tx t={t} k="titulo" />
           </h2>
           <p className="text-base text-gray-600 mb-8 leading-relaxed">
-            {t("parrafo")}
+            <Tx t={t} k="parrafo" />
           </p>
 
           <div className="space-y-5">
@@ -44,10 +48,10 @@ export default function SignificadoEmblema() {
                 />
                 <div>
                   <h3 className="font-bold text-[#0B1F4D]">
-                    {t(`puntos.${p.key}.titulo`)}
+                    <Tx t={t} k={`puntos.${p.key}.titulo`} />
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    {t(`puntos.${p.key}.texto`)}
+                    <Tx t={t} k={`puntos.${p.key}.texto`} />
                   </p>
                 </div>
               </div>

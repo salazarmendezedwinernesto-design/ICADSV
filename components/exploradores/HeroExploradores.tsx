@@ -1,8 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 
 export default function HeroExploradores() {
-  const t = useTranslations("app.explopage.hero");
+  const t = useContentT("app.explopage.hero");
+  const foto = useSiteImage("exploradores", "hero.foto", "/assets/cuervos3.jpg");
   return (
     <section
       id="descripcion"
@@ -12,17 +16,17 @@ export default function HeroExploradores() {
         {/* Texto */}
         <div>
           <span className="inline-block text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#C8102E] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 text-[#0B1F4D] leading-tight">
-            {t("titulo")}{" "}
-            <span className="text-[#C8102E]">{t("tituloResaltado")}</span>
+            <Tx t={t} k="titulo" />{" "}
+            <span className="text-[#C8102E]"><Tx t={t} k="tituloResaltado" /></span>
           </h2>
           <p className="text-base sm:text-lg leading-relaxed mb-4 text-gray-700">
-            {t("parrafo1")}
+            <Tx t={t} k="parrafo1" />
           </p>
           <p className="text-base sm:text-lg leading-relaxed text-gray-700">
-            {t("parrafo2")}
+            <Tx t={t} k="parrafo2" />
           </p>
 
           <div className="mt-6 flex items-start gap-3 rounded-xl bg-[#0B1F4D]/5 border border-[#0B1F4D]/10 px-5 py-4">
@@ -30,7 +34,7 @@ export default function HeroExploradores() {
               &ldquo;
             </span>
             <p className="text-sm sm:text-base text-[#0B1F4D] italic leading-relaxed">
-              {t("cita")}
+              <Tx t={t} k="cita" />
             </p>
           </div>
 
@@ -38,19 +42,19 @@ export default function HeroExploradores() {
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B1F4D]/5 border border-[#0B1F4D]/15">
               <span className="w-2.5 h-2.5 rounded-full bg-[#1E3A8A]" />
               <span className="text-sm font-semibold text-[#0B1F4D]">
-                {t("badgeDesde1962")}
+                <Tx t={t} k="badgeDesde1962" />
               </span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#C8102E]/5 border border-[#C8102E]/15">
               <span className="w-2.5 h-2.5 rounded-full bg-[#C8102E]" />
               <span className="text-sm font-semibold text-[#0B1F4D]">
-                {t("badgeAsambleasDeDios")}
+                <Tx t={t} k="badgeAsambleasDeDios" />
               </span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#F2B705]/10 border border-[#F2B705]/30">
               <span className="w-2.5 h-2.5 rounded-full bg-[#F2B705]" />
               <span className="text-sm font-semibold text-[#0B1F4D]">
-                {t("badgeHorario")}
+                <Tx t={t} k="badgeHorario" />
               </span>
             </div>
           </div>
@@ -61,7 +65,7 @@ export default function HeroExploradores() {
           <div className="absolute -top-3 -left-3 w-full h-full rounded-2xl border-2 border-[#F2B705]" />
           <div className="relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
             <Image
-              src="/assets/cuervos3.jpg"
+              src={foto}
               alt={t("fotoAlt")}
               width={900}
               height={700}
@@ -69,7 +73,7 @@ export default function HeroExploradores() {
             />
             <div className="absolute bottom-0 inset-x-0 bg-linear-to-t from-[#0B1F4D]/80 to-transparent px-5 py-4">
               <p className="text-white text-sm sm:text-base font-medium">
-                {t("fotoCaption")}
+                <Tx t={t} k="fotoCaption" />
               </p>
             </div>
           </div>

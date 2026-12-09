@@ -1,9 +1,10 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 
 export default function Location() {
-  const t = useTranslations("app.index.ubicacion");
+  const t = useContentT("app.index.ubicacion");
   return (
     <div className="bg-white">
       <div className="relative max-w-6xl py-12 sm:py-20 md:py-28 px-4 sm:px-5 mx-auto">
@@ -11,10 +12,10 @@ export default function Location() {
           {/* Título */}
           <div className="mb-8 md:mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-center md:text-left">
-              {t("titulo")}
+              <Tx t={t} k="titulo" />
             </h2>
             <p className="text-base sm:text-lg text-gray-600 text-center md:text-left">
-              {t("descripcion")}
+              <Tx t={t} k="descripcion" />
             </p>
           </div>
 

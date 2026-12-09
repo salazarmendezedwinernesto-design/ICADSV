@@ -11,7 +11,25 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Image from "next/image";
 import { ClockIcon } from "lucide-react";
-import { LiveServiceButton } from "@/components/icad/liveServiceButton";
+import { ServiceLiveStatus } from "@/components/icad/liveServiceButton";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
+
+// Clave de cada dia en los textos (app.index.servicios.eventos) y en las fotos.
+const DAY_KEYS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+
+function ServicePhoto({ dayOfWeek, fallback }: { dayOfWeek: number; fallback: string }) {
+  const src = useSiteImage("home", `servicios.${DAY_KEYS[dayOfWeek]}`, fallback);
+  return (
+    <Image
+      src={src}
+      alt="Event cover"
+      width={400}
+      height={400}
+      className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
+    />
+  );
+}
 
 interface Services {
   id: number;
@@ -204,6 +222,7 @@ const getStatusDisplay = (
 };
 
 export default function Services() {
+  const t = useContentT("app.index.servicios");
   const days = [
     "sunday",
     "monday",
@@ -231,10 +250,10 @@ export default function Services() {
     <div className="relative max-w-6xl py-8 sm:py-12 md:py-16 px-4 sm:px-5 md:px-6 mx-auto">
       <div className="flex justify-center items-center flex-col mb-8 md:mb-12">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-center">
-          Servicios
+          <Tx t={t} k="titulo" />
         </h1>
         <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-6 text-center max-w-2xl">
-          Puedes acompañarnos durante todos nuestros servicios.
+          <Tx t={t} k="subtitulo" />
         </p>
       </div>
 
@@ -301,19 +320,13 @@ export default function Services() {
                 className="w-fit"
               >
                 <Card className="box-shadow-lg">
-                  <Image
-                    src={service.image}
-                    alt="Event cover"
-                    width={400}
-                    height={400}
-                    className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
-                  />
+                  <ServicePhoto dayOfWeek={service.dayOfWeek} fallback={service.image} />
                   <CardHeader>
                     <CardTitle className="text-xl font-bold text-center">
                       {daysSpanish[service.dayOfWeek]}
                     </CardTitle>
                     <CardDescription className="text-center">
-                      <div className="mb-2">{service.description}</div>
+                      <div className="mb-2"><Tx t={t} k={`eventos.${DAY_KEYS[service.dayOfWeek]}`} /></div>
                       <div>
                         <ClockIcon className="inline-block mr-1" />
                         <span>
@@ -324,8 +337,7 @@ export default function Services() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent className={`text-center text-sm ${style}`}>
-                    {message}
-                    <LiveServiceButton dayOfWeek={service.dayOfWeek} />
+                    <ServiceLiveStatus message={message} dayOfWeek={service.dayOfWeek} />
                   </CardContent>
                 </Card>
               </TabsContent>

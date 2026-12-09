@@ -45,13 +45,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               className={`pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border px-4 py-3 text-sm shadow-2xl backdrop-blur ${
                 t.kind === "ok"
                   ? "border-emerald-500/30 bg-emerald-950/80 text-emerald-100"
-                  : "border-[#E11D2E]/40 bg-[#2a0a0e]/90 text-red-100"
+                  : "border-[#D92D3F]/40 bg-[#2a0a0e]/90 text-red-100"
               }`}
             >
               {t.kind === "ok" ? (
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
               ) : (
-                <AlertCircle className="h-5 w-5 shrink-0 text-[#E11D2E]" />
+                <AlertCircle className="h-5 w-5 shrink-0 text-[#ff5c6c]" />
               )}
               {t.text}
             </motion.div>
@@ -93,7 +93,7 @@ export function Card({
 }
 
 const inputClass =
-  "w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:border-[#E11D2E] focus:ring-2 focus:ring-[#E11D2E]/25";
+  "w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:border-[#2979D6] focus:ring-2 focus:ring-[#2979D6]/25";
 
 export function Field({
   label,
@@ -173,7 +173,7 @@ export function Switch({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300 ${
-          checked ? "bg-[#E11D2E]" : "bg-white/15"
+          checked ? "bg-[#2979D6]" : "bg-white/15"
         }`}
       >
         <motion.span
@@ -209,7 +209,7 @@ export function Segmented<T extends string>({
           {value === o.value && (
             <motion.span
               layoutId={`seg-${id}`}
-              className="absolute inset-0 rounded-md bg-[#E11D2E]"
+              className="absolute inset-0 rounded-md bg-[#2979D6]"
               transition={{ type: "spring", stiffness: 420, damping: 34 }}
             />
           )}
@@ -236,10 +236,10 @@ export function Button({
   ...rest
 }: BtnProps) {
   const styles = {
-    primary: "bg-[#E11D2E] text-white hover:bg-white hover:text-black",
-    dark: "bg-white text-black hover:bg-[#E11D2E] hover:text-white",
+    primary: "bg-[#2979D6] text-white hover:bg-white hover:text-black",
+    dark: "bg-white text-black hover:bg-[#2979D6] hover:text-white",
     ghost: "border border-white/15 text-white hover:border-white/40 hover:bg-white/5",
-    danger: "border border-[#E11D2E]/40 text-[#ff6b78] hover:bg-[#E11D2E] hover:text-white",
+    danger: "border border-[#D92D3F]/40 text-[#ff8f99] hover:bg-[#D92D3F] hover:text-white",
   }[variant];
   return (
     <motion.button
@@ -288,7 +288,7 @@ export function PhotoPicker({
       </span>
       <label
         htmlFor={inputId}
-        className="group relative flex h-40 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-white/20 bg-black/40 transition-colors hover:border-[#E11D2E]"
+        className="group relative flex h-40 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-white/20 bg-black/40 transition-colors hover:border-[#2979D6]"
       >
         {value ? (
           // eslint-disable-next-line @next/next/no-img-element

@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 
 export function BannerEdc() {
-  const t = useTranslations("app.edc.banner");
+  const t = useContentT("app.edc.banner");
+  const logo = useSiteImage("edc", "banner.logo", "/assets/ministries/edc.png");
   return (
     <section className="relative h-screen overflow-hidden">
       {/* Video de fondo */}
@@ -26,12 +28,12 @@ export function BannerEdc() {
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
         {/* Texto superior */}
         <span className="mb-6 text-sm md:text-lg tracking-[8px] text-white uppercase font-medium">
-          {t("kicker")}
+          <Tx t={t} k="kicker" />
         </span>
 
         {/* Logo principal: Embajadores de Cristo, centrado */}
         <Image
-          src="/assets/ministries/edc.png"
+          src={logo}
           alt="Logo Iglesia Canaán"
           width={600}
           height={600}
@@ -51,7 +53,7 @@ export function BannerEdc() {
           {/* Esquina inferior derecha */}
           <span className="absolute -bottom-2 -right-2 w-6 h-6 border-r-2 border-b-2 border-white transition-all duration-300 group-hover:w-8 group-hover:h-8"></span>
 
-          <span className="relative z-10">{t("saberMas")}</span>
+          <span className="relative z-10"><Tx t={t} k="saberMas" /></span>
         </a>
       </div>
     </section>

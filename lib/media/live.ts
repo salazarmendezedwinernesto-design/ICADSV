@@ -9,6 +9,7 @@ export const defaultLive = (): LiveConfig => ({
   youtubeUrl: "",
   facebookUrl: "",
   primary: "youtube",
+  showInSchedule: true,
   liveSince: 0,
   updatedAt: 0,
 });

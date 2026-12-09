@@ -3,7 +3,8 @@
 import Marquee from "react-fast-marquee";
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 
 interface Ministerio {
   id: string;
@@ -64,12 +65,25 @@ const ministerios: Ministerio[] = [
   },
 ];
 
+function MinisterioLogo({ ministerio, alt }: { ministerio: Ministerio; alt: string }) {
+  const src = useSiteImage("home", `ministerios.${ministerio.key}`, ministerio.icono);
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      className="object-contain"
+      sizes="(max-width: 768px) 96px, 128px"
+    />
+  );
+}
+
 export function Ministerios() {
-  const t = useTranslations("app.index.ministerios");
+  const t = useContentT("app.index.ministerios");
   return (
     <div className="relative max-w-6xl py-8 sm:py-10 px-4 sm:px-5 mx-auto">
       <h3 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8">
-        {t("titulo")}
+        <Tx t={t} k="titulo" />
       </h3>
 
       <div className="relative overflow-hidden">
@@ -89,13 +103,7 @@ export function Ministerios() {
               title={t(`lista.${ministerio.key}`)}
             >
               <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32">
-                <Image
-                  src={ministerio.icono}
-                  alt={t(`lista.${ministerio.key}`)}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 96px, 128px"
-                />
+                <MinisterioLogo ministerio={ministerio} alt={t(`lista.${ministerio.key}`)} />
               </div>
             </Link>
           ))}

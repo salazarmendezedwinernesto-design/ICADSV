@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
 const CODIGO_KEYS = [
@@ -15,7 +16,7 @@ const CODIGO_KEYS = [
 ] as const;
 
 export default function CodigoHonor() {
-  const t = useTranslations("app.explopage.codigoHonor");
+  const t = useContentT("app.explopage.codigoHonor");
   return (
     <SafeComponent>
       <section className="py-24 px-8 bg-[#F9F7F2] relative overflow-hidden">
@@ -29,8 +30,8 @@ export default function CodigoHonor() {
               whileInView={{ opacity: 1, y: 0 }}
               className="text-4xl sm:text-5xl font-extrabold text-[#0B132B] uppercase tracking-tighter mb-6"
             >
-              {t("titulo")}{" "}
-              <span className="text-[#D32F2F]">{t("tituloResaltado")}</span>
+              <Tx t={t} k="titulo" />{" "}
+              <span className="text-[#D32F2F]"><Tx t={t} k="tituloResaltado" /></span>
             </motion.h2>
             <motion.div
               initial={{ width: 0 }}
@@ -57,10 +58,10 @@ export default function CodigoHonor() {
 
                 <div className="mt-4">
                   <h3 className="text-[#0B132B] text-xl font-bold mb-3 uppercase group-hover:text-[#D32F2F] transition-colors">
-                    {t(`items.${key}.titulo`)}
+                    <Tx t={t} k={`items.${key}.titulo`} />
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    {t(`items.${key}.descripcion`)}
+                    <Tx t={t} k={`items.${key}.descripcion`} />
                   </p>
                 </div>
 

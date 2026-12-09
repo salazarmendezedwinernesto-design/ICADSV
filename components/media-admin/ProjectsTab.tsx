@@ -105,7 +105,7 @@ export default function ProjectsTab() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.25 }}
                   className={`overflow-hidden rounded-xl border bg-[#111] ${
-                    form.id === p.id ? "border-[#E11D2E]" : "border-white/10"
+                    form.id === p.id ? "border-[#2979D6]" : "border-white/10"
                   }`}
                 >
                   <div className="h-36 bg-black">
@@ -115,7 +115,7 @@ export default function ProjectsTab() {
                     )}
                   </div>
                   <div className="p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-[2px] text-[#E11D2E]">
+                    <p className="text-[11px] font-bold uppercase tracking-[2px] text-[#2979D6]">
                       {p.date}
                     </p>
                     <p className="mt-1 truncate font-bold text-white">{p.title}</p>
@@ -137,7 +137,7 @@ export default function ProjectsTab() {
                             setConfirmId(p.id);
                             setTimeout(() => setConfirmId((c) => (c === p.id ? null : c)), 3500);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs text-white/60 transition-colors hover:bg-[#E11D2E]/20 hover:text-[#ff6b78]"
+                          className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs text-white/60 transition-colors hover:bg-[#D92D3F]/20 hover:text-[#ff8f99]"
                         >
                           <Trash2 className="h-3.5 w-3.5" /> Eliminar
                         </button>

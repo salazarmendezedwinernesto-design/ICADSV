@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { HeaderSwitch } from "@/components/icad/HeaderSwitch";
 import { Footer } from "@/components/icad/footer";
+import { EditProvider } from "@/components/site-editor/EditProvider";
 import "./globals.css";
 
 export async function generateMetadata() {
@@ -24,11 +25,13 @@ export default async function RootLayout({
     <html lang="es">
       <body suppressHydrationWarning>
         <NextIntlClientProvider messages={messages} locale="es">
-          <div className="relative min-h-full flex flex-col">
-            <HeaderSwitch />
-            <main>{children}</main>
-            <Footer />
-          </div>
+          <EditProvider>
+            <div className="relative min-h-full flex flex-col">
+              <HeaderSwitch />
+              <main>{children}</main>
+              <Footer />
+            </div>
+          </EditProvider>
         </NextIntlClientProvider>
       </body>
     </html>

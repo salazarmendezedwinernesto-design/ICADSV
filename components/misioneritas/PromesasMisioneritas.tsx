@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
 const PROMESA_KEYS = [
@@ -11,7 +12,7 @@ const PROMESA_KEYS = [
 ] as const;
 
 export default function PromesasMisioneritas() {
-  const t = useTranslations("app.misioneritas.promesas");
+  const t = useContentT("app.misioneritas.promesas");
   return (
     <SafeComponent>
       <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-[#0B1F4D] relative overflow-hidden">
@@ -20,10 +21,10 @@ export default function PromesasMisioneritas() {
 
         <div className="max-w-6xl mx-auto relative">
           <span className="block text-center text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#5DD4EF] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12 sm:mb-16 text-white">
-            {t("titulo")}
+            <Tx t={t} k="titulo" />
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -40,10 +41,10 @@ export default function PromesasMisioneritas() {
                   &ldquo;
                 </span>
                 <h3 className="text-white font-bold text-lg mb-3 leading-snug">
-                  {t(`items.${key}.titulo`)}
+                  <Tx t={t} k={`items.${key}.titulo`} />
                 </h3>
                 <p className="text-[#CFE9F2] text-sm leading-relaxed">
-                  {t(`items.${key}.texto`)}
+                  <Tx t={t} k={`items.${key}.texto`} />
                 </p>
               </motion.div>
             ))}

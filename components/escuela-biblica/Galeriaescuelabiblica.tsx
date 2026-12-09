@@ -1,15 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Expand, Sparkles } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteGallery, type ContentT } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
 // Reemplaza estas rutas por las fotos reales de la Escuela Bíblica.
 // Colócalas, por ejemplo, en /public/assets/escuela-biblica/
-const FOTOS = [
+const FOTOS_ORIGINALES = [
   { key: "foto1", src: "/assets/ninos/escuela1.jpeg" },
   { key: "foto2", src: "/assets/ninos/escuela2.jpeg" },
   { key: "foto3", src: "/assets/ninos/escuela3.jpeg" },
@@ -29,7 +30,12 @@ const FOTOS = [
   { key: "foto17", src: "/assets/ninos/escuela18.jpeg" },
 ] as const;
 
-type Foto = (typeof FOTOS)[number];
+type Foto = { key: string; src: string };
+
+const RUTAS_ORIGINALES = FOTOS_ORIGINALES.map((f) => f.src);
+const CLAVE_POR_RUTA: Record<string, string> = Object.fromEntries(
+  FOTOS_ORIGINALES.map((f) => [f.src, f.key]),
+);
 
 // Texto alternativo por defecto si falta la clave de traducción para una foto puntual.
 const ALT_FALLBACK = "Foto de la Escuela Bíblica";
@@ -37,7 +43,7 @@ const ALT_FALLBACK = "Foto de la Escuela Bíblica";
 // Obtiene el alt de forma segura: si la clave no existe en el archivo de
 // traducciones, en vez de tronar la página (MISSING_MESSAGE) usa un texto genérico.
 function getSafeAlt(
-  t: ReturnType<typeof useTranslations>,
+  t: ContentT,
   key: string,
 ): string {
   // Importante: comprobamos con t.has() ANTES de pedir la traducción.
@@ -60,7 +66,7 @@ function FilaFotos({
   duracion: number;
   onOpen: (key: string) => void;
 }) {
-  const t = useTranslations("app.escuelaBiblica.galeria");
+  const t = useContentT("app.escuelaBiblica.galeria");
   // Se duplica el arreglo para lograr el loop infinito sin cortes
   const duplicadas = [...fotos, ...fotos];
   const animClass =
@@ -105,8 +111,21 @@ function FilaFotos({
 }
 
 export default function GaleriaEscuelaBiblica() {
-  const t = useTranslations("app.escuelaBiblica.galeria");
+  const t = useContentT("app.escuelaBiblica.galeria");
   const [activeKey, setActiveKey] = useState<string | null>(null);
+
+  // Fotos originales o las que se cambiaron desde el panel de administracion.
+  // Las originales conservan su texto alternativo; las nuevas usan uno generico.
+  const rutas = useSiteGallery("escuelaBiblica", "galeria.fotos", RUTAS_ORIGINALES);
+  const FOTOS: Foto[] = useMemo(() => {
+    const usadas = new Set<string>();
+    return rutas.map((src, i) => {
+      let key = CLAVE_POR_RUTA[src] ?? `custom-${i}`;
+      if (usadas.has(key)) key = `${key}-${i}`;
+      usadas.add(key);
+      return { key, src };
+    });
+  }, [rutas]);
 
   const total = FOTOS.length;
   const activeIndex = activeKey
@@ -122,7 +141,7 @@ export default function GaleriaEscuelaBiblica() {
       const i = FOTOS.findIndex((f) => f.key === prev);
       return FOTOS[(i + 1) % total].key;
     });
-  }, [total]);
+  }, [total, FOTOS]);
 
   const prev = useCallback(() => {
     setActiveKey((prevKey) => {
@@ -130,7 +149,7 @@ export default function GaleriaEscuelaBiblica() {
       const i = FOTOS.findIndex((f) => f.key === prevKey);
       return FOTOS[(i - 1 + total) % total].key;
     });
-  }, [total]);
+  }, [total, FOTOS]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -208,12 +227,12 @@ export default function GaleriaEscuelaBiblica() {
           >
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#F2B705] mb-3">
               <Sparkles size={14} className="shrink-0" />
-              {t("kicker")}
+              <Tx t={t} k="kicker" />
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 text-white">
-              {t("titulo")}
+              <Tx t={t} k="titulo" />
             </h2>
-            <p className="text-[#CFD6E8] max-w-2xl mx-auto">{t("subtitulo")}</p>
+            <p className="text-[#CFD6E8] max-w-2xl mx-auto"><Tx t={t} k="subtitulo" /></p>
           </motion.div>
         </div>
 

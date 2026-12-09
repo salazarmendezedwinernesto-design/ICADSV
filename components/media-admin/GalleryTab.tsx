@@ -66,8 +66,8 @@ export default function GalleryTab() {
           onClick={() => inputRef.current?.click()}
           className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed px-6 py-12 text-center transition-all ${
             dragging
-              ? "border-[#E11D2E] bg-[#E11D2E]/10"
-              : "border-white/20 bg-black/30 hover:border-[#E11D2E]"
+              ? "border-[#2979D6] bg-[#2979D6]/10"
+              : "border-white/20 bg-black/30 hover:border-[#2979D6]"
           }`}
         >
           {busy ? (
@@ -120,7 +120,7 @@ export default function GalleryTab() {
                   <button
                     onClick={() => run(() => deleteGalleryPhoto(p.id), "Foto eliminada")}
                     aria-label="Eliminar foto"
-                    className="absolute right-2 top-2 rounded-full bg-black/70 p-2 text-white opacity-0 backdrop-blur transition-all hover:bg-[#E11D2E] group-hover:opacity-100 focus:opacity-100"
+                    className="absolute right-2 top-2 rounded-full bg-black/70 p-2 text-white opacity-0 backdrop-blur transition-all hover:bg-[#D92D3F] group-hover:opacity-100 focus:opacity-100"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

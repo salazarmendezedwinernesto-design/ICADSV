@@ -1,8 +1,16 @@
+"use client";
+
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
+
+function GrupoLogo({ grupo, logo, alt }: { grupo: string; logo: string; alt: string }) {
+  const src = useSiteImage("exploradores", `programaEdades.${grupo}`, logo);
+  return <Image src={src} alt={alt} fill className="object-contain" sizes="80px" />;
+}
 
 export default function ProgramaEdades() {
-  const t = useTranslations("app.explopage.programaEdades");
+  const t = useContentT("app.explopage.programaEdades");
   const grupos = [
     {
       key: "navegantes",
@@ -35,10 +43,10 @@ export default function ProgramaEdades() {
     <section className="py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EC]">
       <div className="max-w-6xl mx-auto">
         <span className="block text-center text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#C8102E] mb-3">
-          {t("kicker")}
+          <Tx t={t} k="kicker" />
         </span>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12 text-[#0B1F4D]">
-          {t("titulo")}
+          <Tx t={t} k="titulo" />
         </h2>
         <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
           {grupos.map((g) => (
@@ -48,22 +56,16 @@ export default function ProgramaEdades() {
               style={{ borderTopWidth: "4px", borderTopColor: g.color }}
             >
               <div className="w-20 h-20 relative mb-4">
-                <Image
-                  src={g.logo}
-                  alt={t(`grupos.${g.key}.nombre`)}
-                  fill
-                  className="object-contain"
-                  sizes="80px"
-                />
+                <GrupoLogo grupo={g.key} logo={g.logo} alt={t(`grupos.${g.key}.nombre`)} />
               </div>
               <h3 className="text-xl font-bold mb-1" style={{ color: g.color }}>
-                {t(`grupos.${g.key}.nombre`)}
+                <Tx t={t} k={`grupos.${g.key}.nombre`} />
               </h3>
               <p className="text-gray-500 text-sm tracking-wide uppercase mb-3">
-                {t(`grupos.${g.key}.edad`)}
+                <Tx t={t} k={`grupos.${g.key}.edad`} />
               </p>
               <p className="text-sm text-gray-600 leading-relaxed">
-                {t(`grupos.${g.key}.descripcion`)}
+                <Tx t={t} k={`grupos.${g.key}.descripcion`} />
               </p>
             </div>
           ))}

@@ -1,22 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
 import SafeComponent from "../icad/SafeComponent";
 
 const HITO_KEYS = ["fundacion", "expansion", "hoy"] as const;
 
 export default function ImpactoMisioneritas() {
-  const t = useTranslations("app.misioneritas.impacto");
+  const t = useContentT("app.misioneritas.impacto");
   return (
     <SafeComponent>
       <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white">
         <div className="max-w-4xl mx-auto">
           <span className="block text-center text-xs sm:text-sm font-bold tracking-[4px] uppercase text-[#0E7BA3] mb-3">
-            {t("kicker")}
+            <Tx t={t} k="kicker" />
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-14 text-[#0B1F4D]">
-            {t("titulo")}
+            <Tx t={t} k="titulo" />
           </h2>
 
           <div className="relative">
@@ -44,10 +45,10 @@ export default function ImpactoMisioneritas() {
 
                   <div className="pl-12 sm:pl-0 sm:w-1/2 sm:px-10">
                     <span className="inline-block text-sm font-extrabold uppercase tracking-[2px] text-[#0E9BC7] mb-1">
-                      {t(`hitos.${key}.anio`)}
+                      <Tx t={t} k={`hitos.${key}.anio`} />
                     </span>
                     <p className="text-gray-700 leading-relaxed">
-                      {t(`hitos.${key}.texto`)}
+                      <Tx t={t} k={`hitos.${key}.texto`} />
                     </p>
                   </div>
                   <div className="hidden sm:block sm:w-1/2" />

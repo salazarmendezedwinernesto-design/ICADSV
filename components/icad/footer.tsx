@@ -3,10 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteLink } from "@/lib/content/hooks";
 
 export function Footer() {
-  const t = useTranslations("app.footer");
+  const t = useContentT("app.footer");
+  const facebook = useSiteLink("general", "redes.facebook", "https://www.facebook.com/p/Iglesia-Cana%C3%A1n-El-Refugio-100064516218929/");
+  const instagram = useSiteLink("general", "redes.instagram", "https://www.instagram.com/canaan_.er?igsh=MXR1bWkxbDExNzZ3Ng==");
+  const tiktok = useSiteLink("general", "redes.tiktok", "https://www.tiktok.com/@iglesia_.canaan?_r=1&_t=ZS-94inGjnj8MK");
+  const whatsapp = useSiteLink("general", "redes.whatsapp", "https://wa.me/503");
   return (
     <footer className="bg-black text-white">
       <div className="relative max-w-6xl px-4 sm:px-5 py-8 sm:py-12 md:pt-16 md:pb-6 mx-auto">
@@ -15,32 +20,32 @@ export function Footer() {
           <div className="space-y-4 order-2 md:order-0">
             <Link href="#inicio" className="flex items-center gap-2"></Link>
             <p className="text-gray-400 text-sm sm:text-base md:text-lg">
-              {t("descripcion")}
+              <Tx t={t} k="descripcion" />
             </p>
             <div className="flex flex-col gap-3 sm:gap-4">
               <div className="flex flex-row items-center gap-2 text-gray-400">
                 <MapPin size={18} className="text-gray-400 shrink-0" />
                 <span className="text-gray-400 text-xs sm:text-sm md:text-base">
-                  {t("direccion")}
+                  <Tx t={t} k="direccion" />
                 </span>
               </div>
               <div className="flex flex-row items-center gap-2 text-gray-400">
                 <Mail size={18} className="text-gray-400 shrink-0" />
                 <span className="text-gray-400 text-xs sm:text-sm md:text-base break-all">
-                  {t("correo")}
+                  <Tx t={t} k="correo" />
                 </span>
               </div>
               <div className="flex flex-row items-center gap-2 text-gray-400">
                 <Phone size={18} className="text-gray-400 shrink-0" />
                 <span className="text-gray-400 text-xs sm:text-sm md:text-base">
-                  {t("telefono")}
+                  <Tx t={t} k="telefono" />
                 </span>
               </div>
             </div>
             <div className="flex space-x-4 mt-10">
               {/* Facebook */}
-              <Link
-                href="https://www.facebook.com/p/Iglesia-Cana%C3%A1n-El-Refugio-100064516218929/"
+              {facebook && <Link
+                href={facebook}
                 className="text-gray-400 hover:text-red-600 transition-colors"
               >
                 <Image
@@ -49,38 +54,38 @@ export function Footer() {
                   width={30}
                   height={30}
                 />
-                <span className="sr-only">{t("facebook")}</span>
-              </Link>
+                <span className="sr-only"><Tx t={t} k="facebook" /></span>
+              </Link>}
               {/* Instagram */}
-              <Link href="https://www.instagram.com/canaan_.er?igsh=MXR1bWkxbDExNzZ3Ng==">
+              {instagram && <Link href={instagram}>
                 <Image
                   src="/assets/icons/instagram.svg"
                   alt={t("instagram")}
                   width={30}
                   height={30}
                 />
-                <span className="sr-only">{t("instagram")}</span>
-              </Link>
+                <span className="sr-only"><Tx t={t} k="instagram" /></span>
+              </Link>}
               {/* TikTok */}
-              <Link href="https://www.tiktok.com/@iglesia_.canaan?_r=1&_t=ZS-94inGjnj8MK">
+              {tiktok && <Link href={tiktok}>
                 <Image
                   src="/assets/icons/tiktok.svg"
                   alt={t("tiktok")}
                   width={30}
                   height={30}
                 />
-                <span className="sr-only">{t("tiktok")}</span>
-              </Link>
+                <span className="sr-only"><Tx t={t} k="tiktok" /></span>
+              </Link>}
               {/* WhatsApp */}
-              <Link href="https://wa.me/503">
+              {whatsapp && <Link href={whatsapp}>
                 <Image
                   src="/assets/icons/whatsapp.svg"
                   alt={t("whatsapp")}
                   width={30}
                   height={30}
                 />
-                <span className="sr-only">{t("whatsapp")}</span>
-              </Link>
+                <span className="sr-only"><Tx t={t} k="whatsapp" /></span>
+              </Link>}
             </div>
           </div>
 
@@ -88,7 +93,7 @@ export function Footer() {
           <div className="grid gap-6 sm:gap-8 grid-cols-2 order-1 md:order-0">
             <div>
               <h3 className="text-base sm:text-lg md:text-xl font-bold mb-4">
-                {t("tituloNuevasGeneraciones")}
+                <Tx t={t} k="tituloNuevasGeneraciones" />
               </h3>
               <ul className="space-y-2">
                 <li>
@@ -96,7 +101,7 @@ export function Footer() {
                     href="/explopage"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
-                    {t("linkExploradoresDelRey")}
+                    <Tx t={t} k="linkExploradoresDelRey" />
                   </Link>
                 </li>
                 <li>
@@ -104,7 +109,7 @@ export function Footer() {
                     href="/nuevas-generaciones/misioneritas"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
-                    {t("linkMisioneritas")}
+                    <Tx t={t} k="linkMisioneritas" />
                   </Link>
                 </li>
                 <li>
@@ -112,7 +117,7 @@ export function Footer() {
                     href="/nuevas-generaciones/escuela-biblica"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
-                    {t("linkEscuelaBiblica")}
+                    <Tx t={t} k="linkEscuelaBiblica" />
                   </Link>
                 </li>
                 <li>
@@ -120,14 +125,14 @@ export function Footer() {
                     href="/EDC"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
-                    {t("linkEmbajadoresDeCristo")}
+                    <Tx t={t} k="linkEmbajadoresDeCristo" />
                   </Link>
                 </li>
               </ul>
             </div>
             <div>
               <h3 className="text-lg md:text-xl font-bold mb-4">
-                {t("tituloMinisterios")}
+                <Tx t={t} k="tituloMinisterios" />
               </h3>
               <ul className="space-y-2">
                 <li>
@@ -135,7 +140,7 @@ export function Footer() {
                     href="/ministerios/fraternidad"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
-                    {t("linkFraternidad")}
+                    <Tx t={t} k="linkFraternidad" />
                   </Link>
                 </li>
                 <li>
@@ -143,7 +148,7 @@ export function Footer() {
                     href="/ministerios/concilio"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
-                    {t("linkConcilio")}
+                    <Tx t={t} k="linkConcilio" />
                   </Link>
                 </li>
                 <li>
@@ -151,7 +156,7 @@ export function Footer() {
                     href="/ministerios/misiones"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
-                    {t("linkMisiones")}
+                    <Tx t={t} k="linkMisiones" />
                   </Link>
                 </li>
                 <li>
@@ -159,7 +164,7 @@ export function Footer() {
                     href="/ministerios/misiones"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
-                    {t("linkMedia")}
+                    <Tx t={t} k="linkMedia" />
                   </Link>
                 </li>
               </ul>
@@ -169,13 +174,13 @@ export function Footer() {
         <div className="mt-5 h-fit">
           <p className="text-gray-400 text-sm text-center">
             {t("derechosReservados", { year: new Date().getFullYear() })} <br />{" "}
-            {t("todosLosDerechosReservados")}
+            <Tx t={t} k="todosLosDerechosReservados" />
           </p>
           <p className="text-gray-400 text-sm text-center mt-2">
-            {t("desarrolladoPor")}{" "}
+            <Tx t={t} k="desarrolladoPor" />{" "}
             <a href="https://www.facebook.com/share/1LoBJ8jyPu/">
               {" "}
-              {t("desarrollador")}{" "}
+              <Tx t={t} k="desarrollador" />{" "}
             </a>
           </p>
         </div>

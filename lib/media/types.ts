@@ -8,6 +8,9 @@ export interface LiveConfig {
   youtubeUrl: string;
   facebookUrl: string;
   primary: Platform; // plataforma que se muestra primero
+  // true: el boton "Ver transmision en vivo" aparece en el servicio del dia (Inicio -> Servicios)
+  // y se ocultan los mensajes "Culto finalizado" / "Faltan...". false: culto fuera de horario.
+  showInSchedule: boolean;
   liveSince: number; // momento (ms) en que se activo la transmision
   updatedAt: number;
 }

@@ -39,3 +39,10 @@ export async function getAuthClient() {
   ]);
   return getAuth(app);
 }
+export async function getStorageClient() {
+  const [app, { getStorage }] = await Promise.all([
+    getFirebaseApp(),
+    import("firebase/storage"),
+  ]);
+  return getStorage(app);
+}

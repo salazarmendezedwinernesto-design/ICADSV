@@ -2,7 +2,8 @@
 
 import type { MouseEvent } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT, useSiteImage } from "@/lib/content/hooks";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPinned } from "lucide-react";
@@ -32,7 +33,8 @@ const valuesChurch: ValuesChurch[] = [
 ];
 
 export default function DescriptionChurch() {
-  const t = useTranslations("app.index.descripcion");
+  const t = useContentT("app.index.descripcion");
+  const fachada = useSiteImage("home", "descripcion.fachada", "/assets/fachadaiglesia.jpg");
   const handleVisitClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     const target = document.getElementById("seccion-mapa");
@@ -49,13 +51,13 @@ export default function DescriptionChurch() {
             {/* Bienvenida a la Iglesia */}
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-                {t("titulo")}
+                <Tx t={t} k="titulo" />
               </h2>
-              <p className="text-base sm:text-lg mb-6">{t("parrafo1")}</p>
-              <p className="text-base sm:text-lg mb-6">{t("parrafo2")}</p>
-              <p className="text-base sm:text-lg mb-6">{t("parrafo3")}</p>
+              <p className="text-base sm:text-lg mb-6"><Tx t={t} k="parrafo1" /></p>
+              <p className="text-base sm:text-lg mb-6"><Tx t={t} k="parrafo2" /></p>
+              <p className="text-base sm:text-lg mb-6"><Tx t={t} k="parrafo3" /></p>
               <p className="text-base mb-6 font-bold italic text-center">
-                {t("cita")}
+                <Tx t={t} k="cita" />
               </p>
               <div className="flex justify-center mt-6">
                 <Button
@@ -81,7 +83,7 @@ export default function DescriptionChurch() {
                     className="flex items-center justify-center"
                   >
                     <MapPinned className="w-5 h-5 mr-2" />
-                    {t("btnVisitanos")}
+                    <Tx t={t} k="btnVisitanos" />
                   </a>
                 </Button>
               </div>
@@ -90,7 +92,7 @@ export default function DescriptionChurch() {
             {/* Imagen de la iglesia */}
             <div className="flex items-center justify-center mt-6 md:mt-0">
               <Image
-                src="/assets/fachadaiglesia.jpg"
+                src={fachada}
                 alt="Iglesia Canaán"
                 className="rounded-lg shadow-lg w-full max-w-sm md:max-w-md h-auto"
                 width={400}
@@ -111,11 +113,11 @@ export default function DescriptionChurch() {
                     height={64}
                   />
                   <CardTitle className="text-lg font-bold">
-                    {t(`valores.${value.key}.titulo`)}
+                    <Tx t={t} k={`valores.${value.key}.titulo`} />
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p>{t(`valores.${value.key}.descripcion`)}</p>
+                  <p><Tx t={t} k={`valores.${value.key}.descripcion`} /></p>
                 </CardContent>
               </Card>
             ))}
