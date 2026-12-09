@@ -1,10 +1,14 @@
 "use client";
 
 import { Tx } from "@/components/site-editor/Tx";
-import { useContentT } from "@/lib/content/hooks";
+import { useContentT, useSiteLink } from "@/lib/content/hooks";
+import { DEFAULT_MAP_EMBED, MAP_EMBED_PREFIX } from "@/lib/content/registry";
 
 export default function Location() {
   const t = useContentT("app.index.ubicacion");
+  const mapaGuardado = useSiteLink("home", "ubicacion.mapa", DEFAULT_MAP_EMBED);
+  // Solo se aceptan mapas de Google; cualquier otra cosa vuelve al mapa original.
+  const mapa = mapaGuardado.startsWith(MAP_EMBED_PREFIX) ? mapaGuardado : DEFAULT_MAP_EMBED;
   return (
     <div className="bg-white">
       <div className="relative max-w-6xl py-12 sm:py-20 md:py-28 px-4 sm:px-5 mx-auto">
@@ -29,7 +33,7 @@ export default function Location() {
               style={{ paddingBottom: "56.25%" }}
             >
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10950.89279580247!2d-89.71087829961242!3d13.974970080708948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6294cddfc5abe1%3A0x880d30f070e261e5!2sIglesia%20Canaan%2C%20Asambleas%20de%20Dios!5e0!3m2!1ses!2ssv!4v1773615075628!5m2!1ses!2ssv"
+                src={mapa}
                 style={{
                   position: "absolute",
                   top: 0,

@@ -4,9 +4,10 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { Tx } from "@/components/site-editor/Tx";
-import { useContentT } from "@/lib/content/hooks";
+import { useContentT, useSiteLink } from "@/lib/content/hooks";
 export function Header() {
   const t = useContentT("app.nav");
+  const logoLink = useSiteLink("general", "nav.logoLink", "https://ceadsv.org/") || "/";
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -42,7 +43,7 @@ export function Header() {
       <div className="flex h-14 sm:h-16 justify-between items-center">
         {/* Logo */}
         <div className="shrink-0 w-10 sm:w-12">
-          <Link href="https://ceadsv.org/">
+          <Link href={logoLink}>
             <Image
               src="/assets/logo AD.png"
               alt="AD Logo"

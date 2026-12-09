@@ -52,6 +52,20 @@ export interface PageDef {
   links: LinkSlot[];
 }
 
+// Valores originales de enlaces que antes estaban fijos en el codigo.
+export const DEFAULT_BANNER_VIDEO = "/assets/iglesia.mp4";
+export const DEFAULT_MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10950.89279580247!2d-89.71087829961242!3d13.974970080708948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6294cddfc5abe1%3A0x880d30f070e261e5!2sIglesia%20Canaan%2C%20Asambleas%20de%20Dios!5e0!3m2!1ses!2ssv!4v1773615075628!5m2!1ses!2ssv";
+export const MAP_EMBED_PREFIX = "https://www.google.com/maps/";
+
+const bannerVideo = (): LinkSlot => ({
+  key: "banner.video",
+  section: "banner",
+  label: "Video de fondo del banner",
+  fallback: DEFAULT_BANNER_VIDEO,
+  hint: "Enlace directo a un video .mp4 (https://...) o una ruta del sitio como /assets/iglesia.mp4. Si lo dejas vacío se usa el video original.",
+});
+
 const ministerioIcon = (
   key: string,
   label: string,
@@ -85,13 +99,11 @@ export const PAGES: PageDef[] = [
     hiddenPrefixes: [
       "app.index.btnVerMas",
       "app.index.bienvenidaPrincipal",
-      "app.index.servicios.estado",
-      "app.index.servicios.dias",
     ],
     sectionLabels: {
       banner: "Banner principal",
       descripcion: "Bienvenida",
-      servicios: "Servicios",
+      servicios: "Servicios (horarios, conteo y mensajes)",
       ministerios: "Nuestros ministerios",
       ubicacion: "Ubicación",
     },
@@ -125,7 +137,16 @@ export const PAGES: PageDef[] = [
       ministerioIcon("embajadoresDeCristo", "Embajadores de Cristo", "edc.jpg"),
     ],
     galleries: [],
-    links: [],
+    links: [
+      bannerVideo(),
+      {
+        key: "ubicacion.mapa",
+        section: "ubicacion",
+        label: "Mapa de Google (enlace para insertar)",
+        fallback: DEFAULT_MAP_EMBED,
+        hint: "En Google Maps: Compartir → Insertar un mapa → copia solo la dirección que aparece en src=\"...\" (empieza con https://www.google.com/maps/embed).",
+      },
+    ],
   },
   {
     id: "exploradores",
@@ -197,6 +218,7 @@ export const PAGES: PageDef[] = [
       },
     ],
     links: [
+      bannerVideo(),
       {
         key: "uneteExplo.whatsapp",
         section: "uneteExplo",
@@ -254,6 +276,7 @@ export const PAGES: PageDef[] = [
       },
     ],
     links: [
+      bannerVideo(),
       {
         key: "unete.whatsapp",
         section: "unete",
@@ -318,6 +341,7 @@ export const PAGES: PageDef[] = [
       },
     ],
     links: [
+      bannerVideo(),
       {
         key: "unete.instagram",
         section: "unete",
@@ -383,7 +407,7 @@ export const PAGES: PageDef[] = [
         ],
       },
     ],
-    links: [],
+    links: [bannerVideo()],
   },
   {
     id: "media",
@@ -419,7 +443,7 @@ export const PAGES: PageDef[] = [
       },
     ],
     galleries: [],
-    links: [],
+    links: [bannerVideo()],
   },
   {
     id: "general",
@@ -436,6 +460,18 @@ export const PAGES: PageDef[] = [
     images: [],
     galleries: [],
     links: [
+      {
+        key: "nav.logoLink",
+        section: "nav",
+        label: "Enlace del logo AD (esquina superior izquierda)",
+        fallback: "https://ceadsv.org/",
+      },
+      {
+        key: "footer.desarrollador",
+        section: "footer",
+        label: "Enlace del nombre del desarrollador (pie de página)",
+        fallback: "https://www.facebook.com/share/1LoBJ8jyPu/",
+      },
       {
         key: "redes.facebook",
         section: "redes",

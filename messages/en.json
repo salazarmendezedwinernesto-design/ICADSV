@@ -108,7 +108,40 @@
           "faltanDiasYHora": "{days} days and {hours} hour left",
           "faltanDiasYHoras": "{days} days and {hours} hours left",
           "transmitiendoEnVivo": "🔴 Live now",
-          "cultoFinalizado": "Service ended"
+          "cultoFinalizado": "Service ended",
+          "faltaMinuto": "Falta {minutes} minuto",
+          "faltanMinutos": "Faltan {minutes} minutos",
+          "verTransmision": "Ver transmisión en vivo"
+        },
+        "horario": {
+          "domingo": {
+            "inicio": "09:00",
+            "fin": "11:00"
+          },
+          "lunes": {
+            "inicio": "18:00",
+            "fin": "20:00"
+          },
+          "martes": {
+            "inicio": "18:00",
+            "fin": "20:00"
+          },
+          "miercoles": {
+            "inicio": "18:00",
+            "fin": "20:00"
+          },
+          "jueves": {
+            "inicio": "18:00",
+            "fin": "20:00"
+          },
+          "viernes": {
+            "inicio": "18:00",
+            "fin": "20:00"
+          },
+          "sabado": {
+            "inicio": "18:00",
+            "fin": "20:00"
+          }
         }
       },
       "ministerios": {
@@ -478,7 +511,11 @@
       "galeria": {
         "kicker": "Moments that matter",
         "titulo": "Bible School Gallery",
-        "subtitulo": "A look at our classes and activities at our Bible School campus."
+        "subtitulo": "A look at our classes and activities at our Bible School campus.",
+        "tocaFoto": "Toca cualquier foto para verla en grande",
+        "cerrar": "Cerrar",
+        "anterior": "Anterior",
+        "siguiente": "Siguiente"
       },
       "unete": {
         "titulo": "Join",

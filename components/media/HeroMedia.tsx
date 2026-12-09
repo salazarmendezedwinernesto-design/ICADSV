@@ -1,14 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import { DEFAULT_BANNER_VIDEO } from "@/lib/content/registry";
+import { useSiteLink } from "@/lib/content/hooks";
 
 // Banner con la misma estructura que el de las demas paginas de ministerio:
 // video de fondo, overlay oscuro y el logo del ministerio.
 export default function HeroMedia() {
+  const video = useSiteLink("media", "banner.video", DEFAULT_BANNER_VIDEO) || DEFAULT_BANNER_VIDEO;
   return (
     <section className="relative h-screen overflow-hidden bg-black">
       {/* Video de fondo */}
       <video
+        key={video}
         autoPlay
         loop
         muted
@@ -16,7 +20,7 @@ export default function HeroMedia() {
         preload="metadata"
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source src="/assets/iglesia.mp4" type="video/mp4" />
+        <source src={video} type="video/mp4" />
       </video>
 
       {/* Overlay */}

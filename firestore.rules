@@ -51,13 +51,28 @@ service cloud.firestore {
         && request.auth.token.email != null
         && request.auth.token.email.lower() == email;
       allow list: if isFullAccess();
-      allow create, update, delete: if isFullAccess();
+      allow create, update: if isFullAccess()
+        && request.resource.data.role in ['admin', 'pastor', 'ministry'];
+      allow delete: if isFullAccess();
     }
 
     // Textos, enlaces y referencias a fotos de cada pagina
+    // Solo se aceptan los campos que usa el sitio, con tipos correctos.
+    function validContent() {
+      return request.resource.data.keys().hasOnly(
+          ['texts', 'images', 'galleries', 'links', 'layout', 'updatedAt', 'updatedBy'])
+        && request.resource.data.texts is map
+        && request.resource.data.images is map
+        && request.resource.data.galleries is map
+        && request.resource.data.links is map
+        && (!('layout' in request.resource.data) || request.resource.data.layout is list)
+        && request.resource.data.updatedBy is string;
+    }
+
     match /content/{pageId} {
       allow read: if true;
-      allow write: if canEditPage(pageId);
+      allow create, update: if canEditPage(pageId) && validContent();
+      allow delete: if isFullAccess();
     }
 
     // Fotos completas. El id empieza con su origen:
@@ -79,11 +94,27 @@ service cloud.firestore {
         && resource.data.createdBy == request.auth.token.email.lower();
     }
 
+    // La foto debe ser texto y pequeña (el panel solo genera jpeg, png o webp).
+    function validImage() {
+      return request.resource.data.src is string
+        && request.resource.data.src.size() < 700000;
+    }
+
+    // El autor guardado debe ser quien realmente sube la foto.
+    function authorIsMe() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.resource.data.createdBy == request.auth.token.email.lower();
+    }
+
     match /contentImages/{imageId} {
       allow read: if true;
-      allow create, update: if canWriteImage(imageId)
-        && request.resource.data.src is string
-        && request.resource.data.src.size() < 700000;
+      allow create: if canWriteImage(imageId) && validImage() && authorIsMe();
+      // Solo el autor (o pastor/administrador) puede reemplazar una foto, y el
+      // autor no se puede cambiar. Antes cualquier editor podia pisar fotos ajenas.
+      allow update: if canWriteImage(imageId) && validImage()
+        && (isFullAccess() || isCreator())
+        && request.resource.data.createdBy == resource.data.createdBy;
       allow delete: if canWriteImage(imageId) && (isFullAccess() || isCreator());
     }
 
@@ -91,6 +122,7 @@ service cloud.firestore {
     match /library/{itemId} {
       allow read: if isOwner() || hasActiveProfile();
       allow create: if (isOwner() || hasActiveProfile())
+        && authorIsMe()
         && request.resource.data.thumb is string
         && request.resource.data.thumb.size() < 200000;
       allow update: if false;

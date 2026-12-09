@@ -94,6 +94,11 @@ export const emptyPageDoc = (): PageDoc => ({
 
 const str = (v: unknown, max: number) =>
   typeof v === "string" ? v.slice(0, max) : "";
+// Solo enlaces https/http o rutas internas del sitio (nunca javascript:, data:, //otro-sitio).
+const safeUrl = (v: unknown, max: number) => {
+  const u = str(v, max).trim();
+  return /^(https?:\/\/|\/(?![\/\\]))/i.test(u) ? u : "";
+};
 const bg = (v: unknown): BlockBg =>
   v === "gray" || v === "dark" ? v : "light";
 
@@ -127,14 +132,14 @@ export function normalizeBlock(raw: unknown): Block | null {
         bg: bg(r.bg),
       };
     case "video":
-      return { type: "video", title: str(r.title, 1500), url: str(r.url, 1000), bg: bg(r.bg) };
+      return { type: "video", title: str(r.title, 1500), url: safeUrl(r.url, 1000), bg: bg(r.bg) };
     case "cta":
       return {
         type: "cta",
         title: str(r.title, 1500),
         body: str(r.body, 6000),
         buttonText: str(r.buttonText, 80),
-        buttonUrl: str(r.buttonUrl, 500),
+        buttonUrl: safeUrl(r.buttonUrl, 500),
         bg: bg(r.bg),
       };
     case "spacer":

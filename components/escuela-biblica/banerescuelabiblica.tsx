@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { DEFAULT_BANNER_VIDEO } from "@/lib/content/registry";
 import { Tx } from "@/components/site-editor/Tx";
-import { useContentT, useSiteImage } from "@/lib/content/hooks";
+import { useContentT, useSiteImage, useSiteLink } from "@/lib/content/hooks";
 
 export function BannerEscuelaBiblica() {
+  const video = useSiteLink("escuelaBiblica", "banner.video", DEFAULT_BANNER_VIDEO) || DEFAULT_BANNER_VIDEO;
   const t = useContentT("app.escuelaBiblica.banner");
   const logo = useSiteImage("escuelaBiblica", "banner.logo", "/assets/ministries/escuela-biblica.png");
 
@@ -12,6 +14,7 @@ export function BannerEscuelaBiblica() {
     <section className="relative h-screen overflow-hidden">
       {/* Video de fondo */}
       <video
+        key={video}
         autoPlay
         loop
         muted
@@ -19,7 +22,7 @@ export function BannerEscuelaBiblica() {
         preload="metadata"
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source src="/assets/iglesia.mp4" type="video/mp4" />
+        <source src={video} type="video/mp4" />
       </video>
 
       {/* Overlay */}

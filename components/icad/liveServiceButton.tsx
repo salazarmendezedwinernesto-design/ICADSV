@@ -4,10 +4,14 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMediaState } from "@/components/media/MediaDataProvider";
 import { toPublicLive } from "@/lib/media/live";
+import { Tx } from "@/components/site-editor/Tx";
+import { useContentT } from "@/lib/content/hooks";
+import { svClock } from "@/lib/content/serviceTimes";
 
 // Indica si hay una transmision activa y es el culto de hoy.
 function useLiveToday(dayOfWeek: number) {
-  const [today] = useState(() => new Date().getDay());
+  // Dia de hoy segun el reloj de El Salvador.
+  const [today] = useState(() => svClock(Date.now()).day);
   const { live, channels, liveActive } = useMediaState(false);
   const info = toPublicLive(live, channels, liveActive);
   // showInSchedule apagado = culto fuera de horario: no se mezcla con los servicios de la semana.
@@ -54,6 +58,7 @@ export function LiveServiceButton({ dayOfWeek }: { dayOfWeek: number }) {
 }
 
 function LiveButton({ show, url }: { show: boolean; url: string }) {
+  const t = useContentT("app.index.servicios");
   return (
     <AnimatePresence>
       {show && (
@@ -75,7 +80,7 @@ function LiveButton({ show, url }: { show: boolean; url: string }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
             </span>
-            Ver transmisión en vivo
+            <Tx t={t} k="estado.verTransmision" />
           </a>
         </motion.div>
       )}

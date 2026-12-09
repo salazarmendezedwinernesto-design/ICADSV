@@ -10,7 +10,7 @@ import { Button, Card, Field, SelectInput, Switch, TextInput, useToast } from "@
 
 function authError(e: unknown): string {
   const code = (e as { code?: string }).code ?? "";
-  if (code.includes("weak-password")) return "La contraseña debe tener al menos 6 caracteres.";
+  if (code.includes("weak-password")) return "La contraseña debe tener al menos 10 caracteres.";
   if (code.includes("invalid-email")) return "El correo no es válido.";
   if (code.includes("operation-not-allowed"))
     return "Activa “Correo y contraseña” en Firebase Authentication.";
@@ -167,7 +167,7 @@ function NewUser({ onCreated }: { onCreated: () => void }) {
           </Field>
           <Field label="Contraseña inicial" hint="Mínimo 6 caracteres. La persona puede cambiarla con “Olvidé mi contraseña”.">
             <div className="flex gap-2">
-              <TextInput required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
+              <TextInput required minLength={10} value={password} onChange={(e) => setPassword(e.target.value)} />
               <Button type="button" variant="ghost" onClick={() => setPassword(randomPassword())} className="shrink-0 px-4">
                 Generar
               </Button>

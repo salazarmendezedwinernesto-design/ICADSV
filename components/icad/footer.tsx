@@ -12,6 +12,7 @@ export function Footer() {
   const instagram = useSiteLink("general", "redes.instagram", "https://www.instagram.com/canaan_.er?igsh=MXR1bWkxbDExNzZ3Ng==");
   const tiktok = useSiteLink("general", "redes.tiktok", "https://www.tiktok.com/@iglesia_.canaan?_r=1&_t=ZS-94inGjnj8MK");
   const whatsapp = useSiteLink("general", "redes.whatsapp", "https://wa.me/503");
+  const desarrollador = useSiteLink("general", "footer.desarrollador", "https://www.facebook.com/share/1LoBJ8jyPu/");
   return (
     <footer className="bg-black text-white">
       <div className="relative max-w-6xl px-4 sm:px-5 py-8 sm:py-12 md:pt-16 md:pb-6 mx-auto">
@@ -178,7 +179,7 @@ export function Footer() {
           </p>
           <p className="text-gray-400 text-sm text-center mt-2">
             <Tx t={t} k="desarrolladoPor" />{" "}
-            <a href="https://www.facebook.com/share/1LoBJ8jyPu/">
+            <a href={desarrollador || undefined}>
               {" "}
               <Tx t={t} k="desarrollador" />{" "}
             </a>

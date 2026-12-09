@@ -259,7 +259,7 @@ export default function GaleriaEscuelaBiblica() {
         </motion.div>
 
         <p className="text-center text-white/40 text-xs mt-8 tracking-wide">
-          Toca cualquier foto para verla en grande
+          <Tx t={t} k="tocaFoto" />
         </p>
       </section>
 
@@ -281,7 +281,7 @@ export default function GaleriaEscuelaBiblica() {
 
             <button
               type="button"
-              aria-label="Cerrar"
+              aria-label={t("cerrar")}
               onClick={(e) => {
                 e.stopPropagation();
                 close();
@@ -293,7 +293,7 @@ export default function GaleriaEscuelaBiblica() {
 
             <button
               type="button"
-              aria-label="Anterior"
+              aria-label={t("anterior")}
               onClick={(e) => {
                 e.stopPropagation();
                 prev();
@@ -325,7 +325,7 @@ export default function GaleriaEscuelaBiblica() {
 
             <button
               type="button"
-              aria-label="Siguiente"
+              aria-label={t("siguiente")}
               onClick={(e) => {
                 e.stopPropagation();
                 next();

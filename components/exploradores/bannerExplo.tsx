@@ -1,17 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { DEFAULT_BANNER_VIDEO } from "@/lib/content/registry";
 import Link from "next/link";
 import { Tx } from "@/components/site-editor/Tx";
-import { useContentT, useSiteImage } from "@/lib/content/hooks";
+import { useContentT, useSiteImage, useSiteLink } from "@/lib/content/hooks";
 
 export function Banner() {
+  const video = useSiteLink("exploradores", "banner.video", DEFAULT_BANNER_VIDEO) || DEFAULT_BANNER_VIDEO;
   const t = useContentT("app.explopage.banner");
   const logo = useSiteImage("exploradores", "banner.logo", "/assets/ministries/exploradores.png");
   return (
     <section className="relative h-screen overflow-hidden">
       {/* Video de fondo */}
       <video
+        key={video}
         autoPlay
         loop
         muted
@@ -19,7 +22,7 @@ export function Banner() {
         preload="metadata"
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source src="/assets/iglesia.mp4" type="video/mp4" />
+        <source src={video} type="video/mp4" />
       </video>
 
       {/* Overlay */}

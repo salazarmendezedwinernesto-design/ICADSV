@@ -223,14 +223,14 @@ export default function LiveTab() {
             <div className="flex flex-col gap-3">
               <a
                 href="/media/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center justify-between rounded-lg border border-white/10 px-4 py-3 text-sm text-white transition-colors hover:border-[#E11D2E] hover:bg-[#E11D2E]/10"
               >
                 Ver página de Media <ExternalLink className="h-4 w-4" />
               </a>
               <a
                 href="/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center justify-between rounded-lg border border-white/10 px-4 py-3 text-sm text-white transition-colors hover:border-[#E11D2E] hover:bg-[#E11D2E]/10"
               >
                 Ver página principal <ExternalLink className="h-4 w-4" />

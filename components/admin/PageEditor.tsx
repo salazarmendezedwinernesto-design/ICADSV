@@ -442,7 +442,7 @@ export default function PageEditor({
           <div className="flex gap-2">
             <a
               href={page.route}
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg px-4 py-3 text-xs font-bold uppercase tracking-[2px] text-white/60 hover:bg-white/5 hover:text-white"
             >
               Ver página <ExternalLink className="h-4 w-4" />

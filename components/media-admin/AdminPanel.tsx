@@ -104,7 +104,7 @@ function Shell({ email, onLogout }: { email: string; onLogout: () => void }) {
           <div className="space-y-2 border-t border-white/10 p-4">
             <a
               href="/es/media/"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               className="flex items-center justify-between rounded-lg px-4 py-3 text-sm text-white/60 transition-colors hover:bg-white/5 hover:text-white"
             >
               Ver página <ExternalLink className="h-4 w-4" />

@@ -34,10 +34,11 @@ export async function readImage(id: string): Promise<string> {
 
 // Lo que se guarda de una pagina. Las fotos son rutas del sitio ("/assets/...")
 // o ids de la biblioteca; nunca fotos completas.
-export type PageContent = Pick<
-  PageDoc,
-  "texts" | "images" | "galleries" | "links" | "layout"
->;
+// El panel antiguo manda null en las fotos que no cambio; savePage las ignora.
+export type PageContent = Pick<PageDoc, "texts" | "links" | "layout"> & {
+  images: Record<string, string | null>;
+  galleries: Record<string, string[] | null>;
+};
 
 const isImageRef = (v: unknown): v is string =>
   typeof v === "string" && v.length > 0 && v.length < 300 && !v.startsWith("data:");
@@ -64,7 +65,7 @@ export async function savePage(
   for (const [k, v] of Object.entries(content.links)) {
     if (!validLinks.has(k)) continue;
     const url = (v ?? "").trim().slice(0, 500);
-    if (url && !/^(https?:\/\/|mailto:|tel:|\/)/i.test(url)) {
+    if (url && !/^(https?:\/\/|mailto:|tel:|\/(?![\/\\]))/i.test(url)) {
       throw new Error(`El enlace "${url}" debe empezar con https://`);
     }
     links[k] = url;
