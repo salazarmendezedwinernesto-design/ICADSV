@@ -115,7 +115,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/nuevas-generaciones/escuela-biblica"
+                    href="/escuelaBiblica"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
                     <Tx t={t} k="linkEscuelaBiblica" />
@@ -138,7 +138,7 @@ export function Footer() {
               <ul className="space-y-2">
                 <li>
                   <Link
-                    href="/ministerios/fraternidad"
+                    href="/fraternidad"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
                     <Tx t={t} k="linkFraternidad" />
@@ -146,7 +146,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/ministerios/concilio"
+                    href="/concilio"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
                     <Tx t={t} k="linkConcilio" />
@@ -154,7 +154,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/ministerios/misiones"
+                    href="/misiones"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
                     <Tx t={t} k="linkMisiones" />
@@ -162,7 +162,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/ministerios/misiones"
+                    href="/misiones"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
                     <Tx t={t} k="linkMedia" />
