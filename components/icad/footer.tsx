@@ -162,7 +162,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/misiones"
+                    href="/media"
                     className="text-base md:text-lg text-gray-400 hover:text-blue-400 transition-colors"
                   >
                     <Tx t={t} k="linkMedia" />
