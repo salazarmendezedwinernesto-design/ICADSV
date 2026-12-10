@@ -187,7 +187,7 @@ export function Ministerios() {
         <div
           ref={ref}
           {...eventos}
-          className="flex overflow-x-auto py-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex overflow-x-auto py-3 select-none [scroll-behavior:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {Array.from({ length: COPIAS }, (_, copia) =>
             ministerios.map((ministerio) => (
